@@ -3,6 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
+if [[ "${GITHUB_REF:-}" == refs/heads/experiment/cpu-1 ]]; then
+  python3 -B -m unittest discover -s tests -q
+  echo 'CPU-1 experimental Image only; no AnyKernel3 or release'
+  exec bash experiments/limits/build_cpu.sh
+fi
 
 readarray -t META < <(python3 - <<'PY'
 import json

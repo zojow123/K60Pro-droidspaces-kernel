@@ -3,6 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
+if [[ "${GITHUB_REF:-}" == refs/heads/experiment/cpu-1 ]]; then
+  (cd dist && sha256sum -c SHA256SUMS)
+  echo 'CPU-1: ABI checked, flash ZIP intentionally disabled'
+  exit 0
+fi
 readarray -t AK3 < <(python3 - <<'PY'
 import json
 x = json.load(open('config/sources.lock.json'))['anykernel3']
