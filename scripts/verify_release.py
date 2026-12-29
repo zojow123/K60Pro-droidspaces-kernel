@@ -67,6 +67,10 @@ def verify(folder, archive=None, legacy=False):
     for name in files:
         p = folder / Path(name).name if name.startswith('dist/') else ROOT / name
         require(info['hashes'][name] == sha(p), f'hash mismatch: {name}')
+    config = (folder / 'kernel.config').read_text().splitlines()
+    for key in ('CFS_BANDWIDTH', 'CGROUP_PIDS'):
+        require(f'# CONFIG_{key} is not set' in config and
+                not any(x.startswith(f'CONFIG_{key}=') for x in config), 'stable profile: ' + key)
     if archive is None:
         return
     sums = [f'{sha(p)}  {p.name}' for p in (folder / 'Image', archive / ZIP)]

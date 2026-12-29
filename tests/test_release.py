@@ -18,6 +18,7 @@ class ReleaseTests(unittest.TestCase):
         (d / 'abi-report.json').write_text(json.dumps(self.report))
         for name in ['Image', 'Module.symvers', 'kernel.config']:
             (d / name).write_text('fixture')
+        (d / 'kernel.config').write_text('# CONFIG_CFS_BANDWIDTH is not set\n# CONFIG_CGROUP_PIDS is not set\n')
         hashes = {'dist/' + p.name: v.sha(p) for p in d.iterdir()}
         for f in ['config/device-baseline.config', 'config/droidspaces.config', 'config/anykernel.sh', v.INVENTORY]:
             hashes[f] = v.sha(v.ROOT / f)

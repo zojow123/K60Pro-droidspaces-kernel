@@ -2,11 +2,11 @@
 
 > 为 **Redmi K60 Pro（socrates / 22127RK46C）** 定制的 GKI 内核，开启 [Droidspaces](https://github.com/ravindu644/Droidspaces-OSS) 容器运行所需的内核特性。
 >
-> **✅ 已实机刷入验证**
+> **默认稳定构建保留 Run 3 配置。** [CPU-1 / Run 4 验收与复核](docs/CPU-1.md)（2026-12-29）：Droidspaces v7.1.0 原生 `--cpus` 已实测 0.25、0.5、1.5 核。仅限整容器，非 Docker 内层配额。CPU-1 不生成刷机 ZIP，长期观察中。
 
 ---
 
-## 实机验证结果（2026-11-01）
+## Run 3 历史实机验证（2026-11-01）
 
 | 项目 | 结果 |
 |---|---|
@@ -20,7 +20,7 @@
 
 Check Requirements 明细：**MUST HAVE 10/10 ✅，RECOMMENDED 9/9 ✅**
 
-> 仅 `--cpus`（CPU 限额）和 `--pids-limit`（进程数限额）两项 ✗ —— 这是**刻意留的**：开启 `CFS_BANDWIDTH` / `CGROUP_PIDS` 会让约 4000 个符号的 CRC 变化，破坏与原厂模块的兼容性。用 `cpu.weight`（相对权重）可以替代 `--cpus`。
+> Run 3 未开启 CPU 硬限额和 PIDs。相对权重不是硬上限。CPU-1 通过外置状态保持原结构布局，仍关闭 `CGROUP_PIDS`。
 
 ---
 
@@ -45,72 +45,11 @@ CONFIG_EXT4_FS=y
 
 ---
 
-## 下载
+## 产物与安全边界
 
-| 文件 | 说明 |
-|---|---|
-| **`socrates-hyperos3-5.15.194-droidspaces.zip`** | **推荐** · AnyKernel3 刷机包，直接刷 |
-| `Image` | 裸内核镜像（47 MB），用于手动写入 boot 分区 |
-| `abi-report.json` | ABI 比对报告（404 模块 / 3063 符号）|
-| `config.diff` | 配置差异 |
-| `kernel.config` | 完整内核配置（6962 行）|
-| `build.json` / `compiler.txt` | 构建环境信息 |
-| `SHA256SUMS` | 校验和 |
+稳定构建包含 `Image`、AnyKernel3 ZIP、配置、ABI 报告及校验和；CPU-1 仅提供内核与构建证据。**裸 Image 不是 boot.img。** 即使 Actions 失败也可能上传调试文件；先检查运行结论、提交、校验和、内核版本和 ABI。Run 2 版本串错误，不可用。
 
----
-
-## 刷机
-
-### 前置条件
-
-- Redmi K60 Pro（socrates），**HyperOS 3.0 / Android 16**
-- 已解锁 Bootloader + 已 root（SukiSU / KernelSU）
-- 备份：`dd if=/dev/block/by-name/boot_a of=/sdcard/boot_a.orig.img`
-
-### 方式一：AnyKernel3（推荐）
-
-在 KernelSU / SukiSU Manager 里刷入 `socrates-hyperos3-5.15.194-droidspaces.zip`，重启。
-
-### 方式二：手动写 boot 分区
-
-```bash
-# 1. 备份
-dd if=/dev/block/by-name/boot_a of=/sdcard/boot_a.orig.img
-
-# 2. 检查原 boot.img 结构（K60 Pro 是 header 4096 + kernel，无 ramdisk/dtb）
-python3 - <<'EOF'
-import struct
-h = open('/sdcard/boot_a.orig.img','rb').read(4096)
-print('kernel_size =', struct.unpack('<I', h[8:12])[0])
-print('ramdisk_size =', struct.unpack('<I', h[12:16])[0])
-EOF
-
-# 3. 修改 header 的 kernel_size（偏移 0x08，小端 uint32），拼接新 Image，写回
-
-# 4. 校验后重启
-md5sum /dev/block/by-name/boot_a   # 与写入值比对
-sync; echo b > /proc/sysrq-trigger
-```
-
-> ⚠️ `reboot` 命令在 chroot 里跑不了（Android linker 路径问题），用 sysrq 触发。
-
-### 刷后验证
-
-```bash
-uname -r                      # 应显示 5.15.194-android13-8-00019-gf4321180a397-ab15212794
-ls /proc/1/ns/                # 应有 pid / ipc / user
-lsmod | wc -l                 # 应有 401 个模块
-dmesg | grep -i "cfi"         # 不应有 type mismatch
-```
-
-### 回滚
-
-```bash
-dd if=/sdcard/boot_a.orig.img of=/dev/block/by-name/boot_a
-sync; echo b > /proc/sysrq-trigger
-```
-
----
+设备和 ROM 必须匹配。先备份当前槽的原始启动分区，核验机外恢复副本及 USB 恢复条件。不要套用固定槽位或旧版拼接命令。详见 [版本与恢复边界](docs/CPU-1.md)。
 
 ## 构建（可复现）
 
@@ -124,7 +63,7 @@ sync; echo b > /proc/sysrq-trigger
 4. **工具链**：clang r563880c（21.0.0），必须支持 Full LTO + CFI
 5. **构建环境**：4 核 16 GB（public 仓库免费 runner 约 20 分钟；2 核 7 GB 跑不完）
 
-产物验证会跑 `scripts/check_module_abi.py`，把 404 个厂商模块的 `__versions` 段与构建出的 `Module.symvers` 逐一比对，`crc_mismatches` 为空才允许刷机。
+产物验证会跑 `scripts/check_module_abi.py`，把 404 个厂商模块的 `__versions` 段与构建出的 `Module.symvers` 逐一比对，缺报告、版本不符、覆盖不足或 CRC 冲突都会阻断打包；通过不代表一定能启动。
 
 ---
 
@@ -136,7 +75,7 @@ evidence/vendor-module-versions.json   404 个厂商模块的 ABI 基线
 scripts/pick_kabi_slot.py              自动选 kABI padding 槽
 scripts/check_module_abi.py            模块 CRC 比对
 scripts/extract-vendor-boot-ko.py      从 vendor_boot 提取 .ko
-.github/workflows/build.yml            CI 构建流程
+.github/workflows/build-kernel.yml            CI 构建流程
 ```
 
 ---
@@ -157,4 +96,4 @@ scripts/extract-vendor-boot-ko.py      从 vendor_boot 提取 .ko
 
 ---
 
-*构建于 2026-11-01 · 已在 Redmi K60 Pro 实机验证*
+*Run 3 基线：2026-11-01 · CPU-1 功能验收：2026-12-29*
