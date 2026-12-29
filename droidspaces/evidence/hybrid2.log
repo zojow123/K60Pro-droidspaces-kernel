@@ -1,0 +1,83 @@
+[    0.000000] Linux version 6.18.71-0-virt (buildozer@build-3-23-aarch64) (cc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 16:31:45
+[    0.000000] random: crng init done
+[    0.000000] Kernel command line: console=ttyAMA0 panic=1 pids_ordinary_vm loglevel=6
+[    0.000000] Unknown kernel command line parameters "pids_ordinary_vm", will be passed to user space.
+[    0.021184] VFS: Disk quotas dquot_6.6.0
+[    0.219365] audit: type=2000 audit(0.175:1): state=initialized audit_enabled=0 res=1
+[    0.577198] Initialise system trusted keyrings
+[    0.652997] Key type asymmetric registered
+[    0.653155] Asymmetric key parser 'x509' registered
+[    0.728195] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.912702] Loading compiled-in X.509 certificates
+[    1.593159] Loaded X.509 cert 'alpinelinux.org: Alpine Linux kernel key: 87fa969a47f3e2a6aa35859eb932a17c95abcd82'
+[    1.622479] Key type .fscrypt registered
+[    1.622506] Key type fscrypt-provisioning registered
+[1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
+
+
+
+[[1;32m+[0m] Configuration persisted to [1m/container.config[0m
+
+[[1;32m+[0m] Configuring host-side networking for hybrid...
+
+[[1;32m+[0m] Container started with PID 376 (Monitor: 372)
+
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+
+[[1;32m+[0m] Detected rootfs/ramfs root - automatically falling back to MS_MOVE+chroot
+
+[[1;32m+[0m] Booting 'hybrid' (init: /sbin/init)...
+
+
+
+[1;32mHost:[0m Linux aarch64
+
+[1;32mContainer:[0m hybrid (RUNNING)
+  PID: 376
+  Hostname: hybrid
+
+[1;32mFeatures:[0m
+  Networking: none
+
+[1;32mResources:[0m
+  CPU    : 1.00 cores
+  PIDs   : 192
+
+[[1;32m+[0m] Container 'hybrid' is running in background.
+
+[[1;32m+[0m] Use 'sudo /droidspaces --name='hybrid' enter' to connect.
+
+[   10.333277] audit: type=1326 audit(1798544803.024:2): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=454 comm="check" exe="/check" sig=31 arch=40000028 syscall=1 compat=1 ip=0x10080 code=0x80000000
+ENGINE_READY
+BEFORE_PIDS_SUBTREE
+PROCS
+ADD_PIDS_OK
+pids
+DOCKER cgroup=1 driver=systemd pids=false cfs=true
+WARNING: Your kernel does not support PIDs limit capabilities or the cgroup is not mounted. PIDs limit discarded.
+85cd7ea4ce1cba0de49e2aefb9c09a5e971147d0378563ea7261913a2973a7de
+INNER id=85cd7ea4ce1cba0de49e2aefb9c09a5e971147d0378563ea7261913a2973a7de pid=125 pids=null nano=500000000
+UNIT=docker-85cd7ea4ce1cba0de49e2aefb9c09a5e971147d0378563ea7261913a2973a7de.scope
+CPUQuotaPerSecUSec=500ms
+TasksMax=1650
+Id=docker-85cd7ea4ce1cba0de49e2aefb9c09a5e971147d0378563ea7261913a2973a7de.scope
+SETPROP=docker-85cd7ea4ce1cba0de49e2aefb9c09a5e971147d0378563ea7261913a2973a7de.scope
+TasksMax=9
+Id=docker-85cd7ea4ce1cba0de49e2aefb9c09a5e971147d0378563ea7261913a2973a7de.scope
+workers=9 errno=0
+AFTER_SCOPES
+SCOPEDIR=/sys/fs/cgroup/droidspaces/hybrid/system.slice/docker-85cd7ea4ce1cba0de49e2aefb9c09a5e971147d0378563ea7261913a2973a7de.scope
+[0;0mcgroup.controllers[m      [0;0mcgroup.max.descendants[m  [0;0mcgroup.threads[m
+[0;0mcgroup.events[m           [0;0mcgroup.procs[m            [0;0mcgroup.type[m
+[0;0mcgroup.freeze[m           [0;0mcgroup.stat[m             [0;0mcpu.stat[m
+[0;0mcgroup.kill[m             [0;0mcgroup.stat.local[m       [0;0mcpu.stat.local[m
+[0;0mcgroup.max.depth[m        [0;0mcgroup.subtree_control[m
+[[1;32m+[0m] Stopping container 'hybrid' (PID 376)...
+
+[[1;32m+[0m] Waiting for graceful shutdown (this may take up to 15 seconds)...
+
+[[1;32m+[0m] Container 'hybrid' stopped.
+
+HYBRID_PIDS_TEST_END
+VM_END
+[   34.610696] reboot: Power down

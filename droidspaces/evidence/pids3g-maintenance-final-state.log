@@ -1,0 +1,27 @@
+utc 2026-12-29T11:35:36Z
+boot e4a33865-15dc-4173-9f44-3230594bd240
+bin 35a50cfb5fbc36382e1faf86b77d78ecc1b497107bac7abd0d1571b77ff4903e
+server config dd4d23749430907f6fbe2f1b8364f33e090a3fac4cac421adff724d424b9b43c pid 14642 max 4096 cur 129 events 'max 0' subtree 'pids'
+ system.slice subtree 'pids'
+ docker scope max 614 cur 19 events 'max 0'
+ waiter 14641
+gpu config 0461f5a8a8072e376432853f24fda5e95875b7b5ae6d87fbdc2b05b97b9b0e4f pid 15393 max 1024 cur 32 events 'max 0' subtree 'pids'
+ system.slice subtree 'pids'
+ waiter 15392
+daemon 10306
+guard 17298 /data/adb/ksu/bin/busybox sh /data/adb/modules/k60-container-guard/service.sh
+guard log tail: [12-29 19:24:18] guard start (pid 12554) | [12-29 19:24:18] boot_completed, watching containers | [12-29 19:34:50] guard start (pid 17298) | [12-29 19:34:50] boot_completed, watching containers
+Tue Dec 29 11:35:37 UTC 2026
+{"status":"ok"} relay:200
+server
+e4a33865-15dc-4173-9f44-3230594bd240
+active
+active
+active
+Up About a minute (healthy)
+gpu
+e4a33865-15dc-4173-9f44-3230594bd240
+active
+active
+{"status":"ok"} server:0 gpu:0 relay:0
+788420b5cf80 uptime-kuma Up About a minute (healthy)

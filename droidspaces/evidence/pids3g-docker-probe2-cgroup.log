@@ -1,0 +1,9 @@
+exists True
+pids.max '8'
+pids.current '3'
+pids.events 'max 40'
+cgroup.controllers 'pids'
+cgroup.subtree_control ''
+procs 16918
+16979
+17033

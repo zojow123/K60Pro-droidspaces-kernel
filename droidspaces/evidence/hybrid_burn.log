@@ -1,0 +1,99 @@
+[    0.000000] Linux version 6.18.71-0-virt (buildozer@build-3-23-aarch64) (cc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 16:31:45
+[    0.000000] random: crng init done
+[    0.000000] Kernel command line: console=ttyAMA0 panic=1 pids_ordinary_vm loglevel=6
+[    0.000000] Unknown kernel command line parameters "pids_ordinary_vm", will be passed to user space.
+[    0.021035] VFS: Disk quotas dquot_6.6.0
+[    0.224107] audit: type=2000 audit(0.176:1): state=initialized audit_enabled=0 res=1
+[    0.464402] Initialise system trusted keyrings
+[    0.502795] Key type asymmetric registered
+[    0.502864] Asymmetric key parser 'x509' registered
+[    0.541555] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    0.634161] Loading compiled-in X.509 certificates
+[    1.235570] Loaded X.509 cert 'alpinelinux.org: Alpine Linux kernel key: 87fa969a47f3e2a6aa35859eb932a17c95abcd82'
+[    1.265684] Key type .fscrypt registered
+[    1.265717] Key type fscrypt-provisioning registered
+[1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
+
+
+
+[[1;32m+[0m] Configuration persisted to [1m/container.config[0m
+
+[[1;32m+[0m] Configuring host-side networking for hybrid...
+
+[[1;32m+[0m] Container started with PID 374 (Monitor: 370)
+
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+
+[[1;32m+[0m] Detected rootfs/ramfs root - automatically falling back to MS_MOVE+chroot
+
+[[1;32m+[0m] Booting 'hybrid' (init: /sbin/init)...
+
+
+
+[1;32mHost:[0m Linux aarch64
+
+[1;32mContainer:[0m hybrid (RUNNING)
+  PID: 374
+  Hostname: hybrid
+
+[1;32mFeatures:[0m
+  Networking: none
+
+[1;32mResources:[0m
+  CPU    : 1.00 cores
+  PIDs   : 192
+
+[[1;32m+[0m] Container 'hybrid' is running in background.
+
+[[1;32m+[0m] Use 'sudo /droidspaces --name='hybrid' enter' to connect.
+
+[    7.871809] hrtimer: interrupt took 4527024 ns
+[    9.807016] audit: type=1326 audit(1798544869.723:2): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=450 comm="check" exe="/check" sig=31 arch=40000028 syscall=1 compat=1 ip=0x10080 code=0x80000000
+ENGINE_READY
+DOCKER cgroup=1 driver=systemd pids=false cfs=true
+8e54377d56df1115b14192012e800114b0c1115e2c9b890f7cf27067c907ae4b
+INNER id=8e54377d56df1115b14192012e800114b0c1115e2c9b890f7cf27067c907ae4b pid=124 nano=500000000
+inner Up 11 seconds
+AFTER_RUN
+SCOPE=/dev/cpuctl/droidspaces/hybrid/system.slice/docker-8e54377d56df1115b14192012e800114b0c1115e2c9b890f7cf27067c907ae4b.scope
+50000
+100000
+nr_periods 76
+nr_throttled 15
+throttled_time 683108720
+nr_bursts 0
+burst_time 0
+BEFORE
+nr_periods 76
+nr_throttled 15
+throttled_time 683108720
+nr_bursts 0
+burst_time 0
+AFTER5
+nr_periods 126
+nr_throttled 64
+throttled_time 3059661344
+nr_bursts 0
+burst_time 0
+OUTER_BEFORE_AFTER
+nr_periods 302
+nr_throttled 0
+throttled_time 0
+nr_bursts 0
+burst_time 0
+nr_periods 312
+nr_throttled 0
+throttled_time 0
+nr_bursts 0
+burst_time 0
+DELTA=30
+HYBRID_CPU_BURN_PASS
+[[1;32m+[0m] Stopping container 'hybrid' (PID 374)...
+
+[[1;32m+[0m] Waiting for graceful shutdown (this may take up to 15 seconds)...
+
+[[1;32m+[0m] Container 'hybrid' stopped.
+
+HYBRID_END
+VM_END
+[   46.180393] reboot: Power down

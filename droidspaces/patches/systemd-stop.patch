@@ -1,0 +1,130 @@
+--- a/src/container.c
++++ b/src/container.c
+@@ -1084,6 +1084,61 @@
+   return 0;
+ }
+ 
++/* systemd reads realtime shutdown requests via signalfd. Namespace
++ * init can discard an early unblocked signal even if kill() succeeds.
++ * Pin the target before delaying; spend at most half the existing poll
++ * budget (capped at 3s). No extra wait on kernels without pidfds. */
++static int stop_signal(int fd, pid_t pid, int sig) {
++#ifdef SYS_pidfd_send_signal
++  if (fd >= 0)
++    return (int)syscall(SYS_pidfd_send_signal, fd, sig, NULL, 0);
++#else
++  (void)fd;
++#endif
++  return kill(pid, sig);
++}
++
++static int systemd_signal_gate(pid_t pid, int sig, int *ticks) {
++#if defined(SYS_pidfd_open) && defined(SYS_pidfd_send_signal)
++  if (*ticks <= 1 || sig < 1 || sig > 64)
++    return -1;
++  int fd = (int)syscall(SYS_pidfd_open, pid, 0);
++  if (fd < 0)
++    return -1;
++  if (stop_signal(fd, pid, 0) < 0 && errno != ESRCH) {
++    close(fd);
++    return -1;
++  }
++  char path[64], line[256];
++  snprintf(path, sizeof(path), "/proc/%d/status", pid);
++  int limit = *ticks > 300 ? 150 : *ticks / 2;
++  for (int n = 0; n < limit; ++n) {
++    FILE *f = fopen(path, "re");
++    if (!f)
++      break;
++    unsigned long long mask = 0;
++    int found = 0;
++    while (fgets(line, sizeof(line), f)) {
++      if (sscanf(line, "SigBlk: %llx", &mask) == 1) {
++        found = 1;
++        break;
++      }
++    }
++    fclose(f);
++    if (!found || (mask & (1ULL << (sig - 1))))
++      break;
++    struct pollfd p = {.fd = fd, .events = POLLIN};
++    --*ticks;
++    if (poll(&p, 1, 20) != 0)
++      break;
++  }
++  return fd;
++#else
++  (void)pid; (void)sig; (void)ticks;
++  return -1;
++#endif
++}
++
+ /* The body of a stop. The caller holds the lifecycle lock. */
+ static int stop_rootfs_locked(struct ds_config *caller_cfg, int skip_unmount,
+                               int timeout_seconds) {
+@@ -1127,9 +1182,12 @@
+                    sizeof(cfg->img_mount_point));
+   }
+ 
++  const int poll_us = 20000;
++  int ticks = timeout_seconds * (1000000 / poll_us);
++  int target_fd = -1;
+   /* 1. Send shutdown signal. */
+   if (cfg->custom_init[0]) {
+-    kill(pid, SIGKILL);
++    stop_signal(target_fd, pid, SIGKILL);
+   } else {
+     /* Detect the init system through the live container's root rather than a
+      * host path: that is right for a volatile overlay, a --pidfile-only
+@@ -1149,7 +1207,9 @@
+       kill(pid, SIGCONT);
+       break;
+     case DS_INIT_SYSTEMD:
+-      kill(pid, DS_SIG_STOP); /* SIGRTMIN+3 */
++      target_fd = systemd_signal_gate(pid, DS_SIG_STOP, &ticks);
++      if (stop_signal(target_fd, pid, DS_SIG_STOP) < 0 && errno != ESRCH)
++        ds_warn("systemd stop signal failed: %s", strerror(errno));
+       break;
+     case DS_INIT_SYSVINIT: {
+       /* sysvinit ignores all signals for shutdown -- it only listens on the
+@@ -1212,10 +1272,9 @@
+ 
+   /* 2. Wait for exit. We are not init's parent, so this is a poll; 20 ms
+    * keeps the overshoot small and fifty kill(2)s a second cost nothing. */
+-  const int poll_us = 20000;
+   int stopped = 0;
+-  for (int i = 0; i < timeout_seconds * (1000000 / poll_us); i++) {
+-    if (kill(pid, 0) < 0 && errno == ESRCH) {
++  for (int i = 0; i < ticks; i++) {
++    if (stop_signal(target_fd, pid, 0) < 0 && errno == ESRCH) {
+       stopped = 1;
+       break;
+     }
+@@ -1226,7 +1285,7 @@
+   int unkillable = 0;
+   if (!stopped) {
+     ds_warn("Graceful stop timed out, sending SIGKILL...");
+-    kill(pid, SIGKILL);
++    stop_signal(target_fd, pid, SIGKILL);
+ 
+     /*
+      * Wait up to 5 seconds for the kernel to clean up the process.
+@@ -1235,7 +1294,7 @@
+      */
+     int killed = 0;
+     for (int j = 0; j < 25; j++) { /* 5 seconds total */
+-      if (kill(pid, 0) < 0 && errno == ESRCH) {
++      if (stop_signal(target_fd, pid, 0) < 0 && errno == ESRCH) {
+         killed = 1;
+         break;
+       }
+@@ -1250,6 +1309,9 @@
+       ds_warn("Proceeding with best-effort host cleanup (no sync)...");
+     }
+   }
++
++  if (target_fd >= 0)
++    close(target_fd);
+ 
+   /* 4. Firmware cleanup (hw_access mode only).
+    * Skip when unkillable - accessing zombie-held rootfs can hang. */

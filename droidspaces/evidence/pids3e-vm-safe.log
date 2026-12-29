@@ -1,0 +1,248 @@
+[    0.000000] Linux version 6.18.71-0-virt (buildozer@build-3-23-aarch64) (cc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 16:31:45
+[    0.000000] random: crng init done
+[    0.000000] Kernel command line: console=ttyAMA0 panic=1 pids_ordinary_vm loglevel=6
+[    0.000000] Unknown kernel command line parameters "pids_ordinary_vm", will be passed to user space.
+[    0.025449] VFS: Disk quotas dquot_6.6.0
+[    0.313779] audit: type=2000 audit(0.203:1): state=initialized audit_enabled=0 res=1
+[    0.862617] Initialise system trusted keyrings
+[    0.926684] Key type asymmetric registered
+[    0.926792] Asymmetric key parser 'x509' registered
+[    0.991668] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    1.335344] Loading compiled-in X.509 certificates
+[    1.355842] Loaded X.509 cert 'alpinelinux.org: Alpine Linux kernel key: 87fa969a47f3e2a6aa35859eb932a17c95abcd82'
+[    1.390109] Key type .fscrypt registered
+[    1.390144] Key type fscrypt-provisioning registered
+[[1;31m-[0m] safe: reserved name or external configuration
+
+[[1;31m-[0m] safe Android candidate rejected command/config
+
+NAME_REFUSED
+CONF_REFUSED
+REFUSED=--reset:68
+[[1;31m-[0m] safe profile refuses option: net
+
+[[1;31m-[0m] safe Android candidate rejected command/config
+
+REFUSED=--rootfs=/data/local/pids3safe/Containers/p3-vm/rootfs:68
+[[1;31m-[0m] safe profile refuses option: selinux
+
+[[1;31m-[0m] safe Android candidate rejected command/config
+
+REFUSED=--rootfs=/data/local/pids3safe/Containers/p3-vm/rootfs:68
+[[1;31m-[0m] safe: rootfs outside guarded workspace: /fixture
+
+[[1;31m-[0m] safe Android candidate rejected command/config
+
+REFUSED=--rootfs=/fixture:68
+[[1;31m-[0m] safe Android candidate rejected command/config
+
+REFUSED=daemon:68
+NO_STATE_AFTER_REFUSALS
+[1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
+
+
+
+[[1;32m+[0m] Configuration persisted to [1m/data/local/pids3safe/Containers/p3-vm/container.config[0m
+
+[[1;32m+[0m] Container started with PID 386 (Monitor: 382)
+
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+
+[[1;32m+[0m] Detected rootfs/ramfs root - automatically falling back to MS_MOVE+chroot
+
+[[1;32m+[0m] Booting 'p3-vm' (init: /sbin/init)...
+
+
+
+[1;32mHost:[0m Android aarch64
+
+[1;32mContainer:[0m p3-vm (RUNNING)
+  PID: 386
+  Hostname: p3-vm
+
+[1;32mFeatures:[0m
+  Networking: none
+
+[1;32mResources:[0m
+  PIDs   : 64
+
+[[1;32m+[0m] Container 'p3-vm' is running in background.
+
+[[1;32m+[0m] Use 'su -c "/droidspaces --name='p3-vm' enter"' to connect.
+
+SYSTEMD_STARTED
+0::/init.scope
+0::/system.slice/qa.service
+pids
+pids
+pids
+8
+workers=7 errno=11
+LIMIT_OK
+TEST_OK init=386 waiter=383
+NO_GLOBAL_EFFECTS
+SYSTEMD_STARTED
+0::/init.scope
+0::/system.slice/qa.service
+pids
+pids
+pids
+8
+workers=7 errno=11
+LIMIT_OK
+TEST_OK init=428 waiter=425
+INTERNAL_OK
+[[1;32m+[0m] Restarting container p3-vm...
+
+[[1;32m+[0m] Stopping container 'p3-vm' (PID 428)...
+
+[[1;32m+[0m] Waiting for graceful shutdown (this may take up to 15 seconds)...
+
+[[1;32m+[0m] Container 'p3-vm' stopped.
+
+
+[1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
+
+
+
+[[1;32m+[0m] Container started with PID 467 (Monitor: 463)
+
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+
+[[1;32m+[0m] Detected rootfs/ramfs root - automatically falling back to MS_MOVE+chroot
+
+[[1;32m+[0m] Booting 'p3-vm' (init: /sbin/init)...
+
+
+
+[1;32mHost:[0m Android aarch64
+
+[1;32mContainer:[0m p3-vm (RUNNING)
+  PID: 467
+  Hostname: p3-vm
+
+[1;32mFeatures:[0m
+  Networking: none
+
+[1;32mResources:[0m
+  PIDs   : 64
+
+[[1;32m+[0m] Container 'p3-vm' is running in background.
+
+[[1;32m+[0m] Use 'su -c "/droidspaces --name='p3-vm' enter"' to connect.
+
+SYSTEMD_STARTED
+0::/init.scope
+0::/system.slice/qa.service
+pids
+pids
+pids
+8
+workers=7 errno=11
+LIMIT_OK
+TEST_OK init=467 waiter=464
+CLI_RESTART_OK
+[[1;31m-[0m] safe profile refuses option: selinux
+
+[[1;31m-[0m] safe Android candidate rejected command/config
+
+REFUSED=restart:68
+REFUSED_KEPT_RUNNING
+[[1;32m+[0m] Stopping container 'p3-vm' (PID 467)...
+
+[[1;32m+[0m] Waiting for graceful shutdown (this may take up to 15 seconds)...
+
+[[1;32m+[0m] Container 'p3-vm' stopped.
+
+STOP_AFTER_UNSAFE_OK
+[1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
+
+
+
+[[1;32m+[0m] Container started with PID 520 (Monitor: 516)
+
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+
+[[1;32m+[0m] Detected rootfs/ramfs root - automatically falling back to MS_MOVE+chroot
+
+[[1;32m+[0m] Booting 'p3-vm' (init: /sbin/init)...
+
+
+
+[1;32mHost:[0m Android aarch64
+
+[1;32mContainer:[0m p3-vm (RUNNING)
+  PID: 520
+  Hostname: p3-vm
+
+[1;32mFeatures:[0m
+  Networking: none
+
+[1;32mResources:[0m
+  PIDs   : 64
+
+[[1;32m+[0m] Container 'p3-vm' is running in background.
+
+[[1;32m+[0m] Use 'su -c "/droidspaces --name='p3-vm' enter"' to connect.
+
+SYSTEMD_STARTED
+0::/init.scope
+0::/system.slice/qa.service
+pids
+pids
+pids
+8
+workers=7 errno=11
+LIMIT_OK
+TEST_OK init=520 waiter=517
+UNSAFE_REBOOT_ABORTED
+[1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
+
+
+
+[[1;32m+[0m] Container started with PID 566 (Monitor: 562)
+
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+
+[[1;32m+[0m] Detected rootfs/ramfs root - automatically falling back to MS_MOVE+chroot
+
+[[1;32m+[0m] Booting 'p3-vm' (init: /sbin/init)...
+
+
+
+[1;32mHost:[0m Android aarch64
+
+[1;32mContainer:[0m p3-vm (RUNNING)
+  PID: 566
+  Hostname: p3-vm
+
+[1;32mFeatures:[0m
+  Networking: none
+
+[1;32mResources:[0m
+  PIDs   : 64
+
+[[1;32m+[0m] Container 'p3-vm' is running in background.
+
+[[1;32m+[0m] Use 'su -c "/droidspaces --name='p3-vm' enter"' to connect.
+
+SYSTEMD_STARTED
+0::/init.scope
+0::/system.slice/qa.service
+pids
+pids
+pids
+8
+workers=7 errno=11
+LIMIT_OK
+TEST_OK init=566 waiter=563
+[[1;32m+[0m] Stopping container 'p3-vm' (PID 566)...
+
+[[1;32m+[0m] Waiting for graceful shutdown (this may take up to 15 seconds)...
+
+[[1;32m+[0m] Container 'p3-vm' stopped.
+
+NONE
+SAFE_VM_PASS
+VM_END
+[   19.518787] reboot: Power down

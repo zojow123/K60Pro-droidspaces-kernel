@@ -1,0 +1,415 @@
+--- a/android/android.c
++++ b/android/android.c
+@@ -53,6 +53,9 @@
+ /* Android optimizations */
+ 
+ void android_optimizations(int enable) {
++#ifdef DS_ANDROID_SAFE
++  (void)enable; return;
++#endif
+   if (!is_android())
+     return;
+ 
+@@ -91,6 +94,9 @@
+ /* Data partition remount (for suid support) */
+ 
+ void android_remount_data_suid(void) {
++#ifdef DS_ANDROID_SAFE
++  return;
++#endif
+   if (!is_android())
+     return;
+ 
+--- a/cgroup.c
++++ b/cgroup.c
+@@ -114,6 +114,9 @@
+  * systemd needs it at /sys/fs/cgroup. Sequence: mkdir -> tmpfs anchor ->
+  * cgroup2. */
+ void ds_cgroup_host_bootstrap(int force_cgroupv1) {
++#ifdef DS_ANDROID_SAFE
++  (void)force_cgroupv1; return;
++#endif
+   if (force_cgroupv1)
+     return;
+ 
+@@ -382,6 +385,9 @@
+  * host. Only V1_CREATE makes one; the rest act on those that exist, which for
+  * a cgroup2 container is just the hierarchies holding a limit. */
+ static void v1_each(const char *container_name, int op) {
++#ifdef DS_ANDROID_SAFE
++  (void)container_name; (void)op; return;
++#endif
+   FILE *f = fopen("/proc/self/mountinfo", "re");
+   if (!f)
+     return;
+@@ -471,6 +477,25 @@
+  * longer configured is never written back to "max". So: nothing of ours
+  * inside, nothing reused, limits only ever written to a new cgroup. */
+ void ds_cgroup_setup(struct ds_config *cfg) {
++#ifdef DS_ANDROID_SAFE
++  if (!ds_android_safe_config(cfg) || !ds_cgroup_host_is_v2() ||
++      cfg->pids_limit < 2 || !cfg->nested_pids)
++    _exit(68);
++  char root[] = "/sys/fs/cgroup/droidspaces", ctrl[256], cbuf[64], gdir[PATH_MAX], limfile[PATH_MAX], limit[32];
++  struct stat st;
++  if (snprintf(ctrl, sizeof(ctrl), "%s/cgroup.subtree_control", root) >= (int)sizeof(ctrl) ||
++      read_file(ctrl, cbuf, sizeof(cbuf)) <= 0 || !ds_cg_word_in_list(cbuf, "pids") ||
++      lstat(root, &st) || !S_ISDIR(st.st_mode) ||
++      snprintf(gdir, sizeof(gdir), "%s/%s", root, cfg->container_name) >= (int)sizeof(gdir))
++    _exit(68);
++  ds_cgroup_cleanup_container(cfg->container_name);
++  if (lstat(gdir, &st) == 0 || errno != ENOENT || mkdir(gdir, 0755))
++    _exit(68);
++  if (snprintf(limfile, sizeof(limfile), "%s/pids.max", gdir) >= (int)sizeof(limfile) ||
++      snprintf(limit, sizeof(limit), "%lld", cfg->pids_limit) >= (int)sizeof(limit) ||
++      write_file(limfile, limit) < 0) { rmdir(gdir); _exit(69); }
++  return;
++#endif
+   ds_cgroup_cleanup_container(cfg->container_name);
+ 
+   if (cfg->force_cgroupv1 || !ds_cgroup_host_is_v2())
+--- a/container.c
++++ b/container.c
+@@ -334,6 +334,9 @@
+  * display. The global servers stay up while another running container
+  * needs them; the Anland broker is per container and goes. */
+ void ds_android_helpers_sync(struct ds_config *cfg) {
++#ifdef DS_ANDROID_SAFE
++  (void)cfg; return;
++#endif
+   if (!is_android())
+     return;
+   if (cfg->x11) {
+@@ -363,12 +366,18 @@
+ 
+ void cleanup_container_resources(struct ds_config *cfg, pid_t pid,
+                                  int skip_unmount, int force_cleanup) {
++#ifdef DS_ANDROID_SAFE
++  (void)pid;
++#endif
+   /* Flush filesystem buffers (skip if force cleanup - sync can hang on
+    * zombie-held fs) */
+   if (!force_cleanup)
+     sync();
+ 
+   if (is_android() && !skip_unmount) {
++#ifdef DS_ANDROID_SAFE
++    (void)skip_unmount; /* no shared helper/global Android changes */
++#else
+     ds_x11_daemon_stop(cfg);
+     ds_virgl_daemon_stop(cfg);
+     ds_pulse_daemon_stop(cfg);
+@@ -382,6 +391,7 @@
+     if (selinux_needs == 0) {
+       ds_set_selinux_permissive(0);
+     }
++#endif
+   }
+ 
+   /* 1. Cleanup firmware path (hw_access mode only; skip on force-cleanup
+@@ -443,7 +453,9 @@
+    * mode can be someone's gateway (an OpenWrt in --net=none, say), and its
+    * LAN cables must go with it, so this is not limited to NAT and gateway. */
+   if (cfg->net_mode != DS_NET_HOST) {
++#ifndef DS_ANDROID_SAFE
+     ds_net_cleanup(cfg, pid > 0 ? pid : cfg->container_pid);
++#endif
+   }
+ 
+   /* Cgroup subtree cleanup: remove /sys/fs/cgroup/droidspaces/<name>/.
+@@ -512,6 +524,90 @@
+ /* The body of a start. The caller holds the lifecycle lock in *lock_fd.
+  * reuse_mount is set by restart, whose stop left the image mounted. */
+ /* Read-only, including before a CLI restart stops the current instance. */
++#ifdef DS_ANDROID_SAFE
++int ds_android_safe_identity(const struct ds_config *cfg) {
++  if (!is_android() || !cfg || !validate_container_name(cfg->container_name)) {
++    ds_error("safe: invalid Android/host/name"); return 0;
++  }
++  if (strncmp(cfg->container_name, "p3-", 3) || strlen(cfg->container_name) > 32 || cfg->config_file_specified) {
++    ds_error("safe: reserved name or external configuration"); return 0;
++  }
++  for (const char *p = cfg->container_name + 3; *p; ++p)
++    if (!((*p >= 'a' && *p <= 'z') || (*p >= '0' && *p <= '9') || *p == '-')) return 0;
++  char expected[PATH_MAX], path[PATH_MAX], cfgpath[PATH_MAX], pidpath[PATH_MAX];
++  if (snprintf(expected, sizeof(expected), "%s/Containers/%s/rootfs",
++               DS_WORKSPACE_ANDROID, cfg->container_name) >= (int)sizeof(expected) ||
++      snprintf(cfgpath, sizeof(cfgpath), "%s/Containers/%s/container.config",
++               DS_WORKSPACE_ANDROID, cfg->container_name) >= (int)sizeof(cfgpath) ||
++      snprintf(pidpath, sizeof(pidpath), "%s/Pids/%s.pid",
++               DS_WORKSPACE_ANDROID, cfg->container_name) >= (int)sizeof(pidpath))
++    return 0;
++  if (!realpath(cfg->rootfs_path, path) || strcmp(path, expected)) {
++    ds_error("safe: rootfs outside guarded workspace: %s", cfg->rootfs_path); return 0;
++  }
++  struct stat st;
++  if (stat(expected, &st) || !S_ISDIR(st.st_mode)) return 0;
++  if (cfg->config_file[0] && strcmp(cfg->config_file, cfgpath)) {
++    ds_error("safe: config path mismatch: %s", cfg->config_file); return 0;
++  }
++  if (cfg->pidfile[0] && strcmp(cfg->pidfile, pidpath)) {
++    ds_error("safe: pidfile path mismatch: %s", cfg->pidfile); return 0;
++  }
++  if (!lstat(cfgpath, &st)) {
++    if (!S_ISREG(st.st_mode) || st.st_uid != 0) return 0;
++  } else if (errno != ENOENT) return 0;
++  return 1;
++}
++
++int ds_android_safe_disk_check(const char *name) {
++  if (!name || !validate_container_name(name) || strncmp(name, "p3-", 3) ||
++      strlen(name) > 32) return 0;
++  for (const char *q = name + 3; *q; ++q)
++    if (!((*q >= 'a' && *q <= 'z') || (*q >= '0' && *q <= '9') || *q == '-')) return 0;
++  char path[PATH_MAX];
++  if (snprintf(path, sizeof(path), "%s/Containers/%s/container.config",
++               DS_WORKSPACE_ANDROID, name) >= (int)sizeof(path)) return 0;
++  struct ds_config disk;
++  memset(&disk, 0, sizeof(disk));
++  safe_strncpy(disk.config_file, path, sizeof(disk.config_file));
++  int rc = ds_config_load(path, &disk);
++  int ok = rc == 0 && disk.config_file_existed && ds_android_safe_config(&disk);
++  ds_config_free(&disk);
++  return ok;
++}
++
++int ds_android_safe_config(const struct ds_config *cfg) {
++  if (!ds_android_safe_identity(cfg)) return 0;
++  const char *bad = NULL;
++  if (cfg->net_mode != DS_NET_NONE) bad = "net";
++  else if (cfg->force_cgroupv1) bad = "cgroupv1";
++  else if (cfg->selinux_permissive) bad = "selinux";
++  else if (cfg->hw_access) bad = "hardware";
++  else if (cfg->android_storage) bad = "Android storage";
++  else if (cfg->privileged_mask) bad = "privileged";
++  else if (cfg->gpu_mode) bad = "GPU";
++  else if (cfg->rootfs_img_path[0]) bad = "image";
++  else if (cfg->memory_limit) bad = "memory";
++  else if (cfg->cpu_quota) bad = "cpu";
++  else if (cfg->volatile_mode) bad = "volatile";
++  else if (cfg->x11) bad = "X11";
++  else if (cfg->virgl) bad = "virgl";
++  else if (cfg->pulseaudio) bad = "pulse";
++  else if (cfg->anland) bad = "anland";
++  else if (cfg->custom_init[0]) bad = "custom init";
++  else if (cfg->bind_count) bad = "bind";
++  else if (cfg->sandboxing_allowed) bad = "sandboxing";
++  else if (cfg->allow_vts) bad = "vts";
++  else if (cfg->allow_swap) bad = "swap";
++  else if (cfg->port_forward_count) bad = "port forward";
++  else if (cfg->upstream_iface_count) bad = "upstream";
++  else if (cfg->pids_limit < 2) bad = "pids limit";
++  else if (!cfg->nested_pids) bad = "nested pids required";
++  if (bad) { ds_error("safe profile refuses option: %s", bad); return 0; }
++  return 1;
++}
++#endif
++
+ static int nested_pids_preflight(const struct ds_config *cfg) {
+   /* Auto-discovery may have loaded a stale rootfs-side configuration.
+    * Never resolve a disagreement by overwriting either copy implicitly.
+@@ -561,6 +657,9 @@
+ 
+ static int start_rootfs_locked(struct ds_config *cfg, int *lock_fd,
+                                int reuse_mount) {
++#ifdef DS_ANDROID_SAFE
++  if (!ds_android_safe_config(cfg)) { ds_error("safe config rejected before start"); return -1; }
++#endif
+ 
+   if (nested_pids_preflight(cfg) < 0)
+     return -1;
+@@ -845,6 +944,7 @@
+    * processes have left by then, not at fork. Forked before the sync pipe
+    * exists: holding its write end would hold back the EOF that marks init's
+    * exec. */
++#ifndef DS_ANDROID_SAFE
+   if (is_android()) {
+     tweaks_pid = fork();
+     if (tweaks_pid == 0) {
+@@ -854,6 +954,7 @@
+     if (tweaks_pid < 0)
+       android_optimizations(1);
+   }
++#endif
+ 
+   /* 6. Pipe for synchronization */
+   if (pipe(sync_pipe) < 0) {
+@@ -924,8 +1025,10 @@
+   /* 9. Android: Remount /data with suid for directory-based containers.
+    * This is required for sudo/su to work if the rootfs is on /data.
+    * Skip on ramfs (recovery) as it's unnecessary and likely to fail. */
++#ifndef DS_ANDROID_SAFE
+   if (is_android() && !cfg->rootfs_img_path[0] && !is_ramfs("/"))
+     android_remount_data_suid();
++#endif
+ 
+   /* Log volatile mode */
+   if (cfg->volatile_mode)
+@@ -2320,6 +2423,11 @@
+     ds_error("Container '%s' is not running or invalid.", cfg->container_name);
+     return -1;
+   }
++#ifdef DS_ANDROID_SAFE
++  if (!ds_android_safe_disk_check(cfg->container_name)) {
++    ds_error("safe restart refused before stop"); return -1;
++  }
++#endif
+   if (nested_pids_preflight(cfg) < 0)
+     return -1;
+   ds_log("Restarting container %s...", cfg->container_name);
+--- a/include/droidspace.h
++++ b/include/droidspace.h
+@@ -91,7 +91,11 @@
+ #define DS_REBOOT_EXIT 249          /* exit code: in-container reboot */
+ 
+ /* Workspace paths */
++#ifdef DS_ANDROID_SAFE
++#define DS_WORKSPACE_ANDROID "/data/local/pids3safe"
++#else
+ #define DS_WORKSPACE_ANDROID "/data/local/Droidspaces"
++#endif
+ #define DS_WORKSPACE_LINUX "/var/lib/Droidspaces"
+ #define DS_CONTAINERS_DIR "Containers"
+ #define DS_PIDS_SUBDIR "Pids"
+@@ -953,6 +957,11 @@
+ /* pid.c */
+ 
+ const char *get_workspace_dir(void);
++#ifdef DS_ANDROID_SAFE
++int ds_android_safe_config(const struct ds_config *cfg);
++int ds_android_safe_disk_check(const char *name);
++int ds_android_safe_identity(const struct ds_config *cfg);
++#endif
+ const char *get_pids_dir(void);
+ const char *get_net_dir(void);
+ const char *get_logs_dir(void);
+--- a/main.c
++++ b/main.c
+@@ -905,6 +905,19 @@
+ }
+ 
+ int main(int argc, char **argv) {
++#ifdef DS_ANDROID_SAFE
++  struct stat safe_st;
++  char safe_real[PATH_MAX];
++  if (!is_android() || setenv("DS_NO_PROXY", "1", 1) || getuid() != 0 ||
++      lstat(DS_WORKSPACE_ANDROID, &safe_st) || !S_ISDIR(safe_st.st_mode) ||
++      safe_st.st_uid != 0 || (safe_st.st_mode & 077) ||
++      !realpath(DS_WORKSPACE_ANDROID, safe_real) ||
++      strcmp(safe_real, DS_WORKSPACE_ANDROID)) return 65;
++  for (int i = 1; i < argc; ++i)
++    if (!strncmp(argv[i], "--reset", 7) || !strncmp(argv[i], "--conf", 6) ||
++        !strncmp(argv[i], "--pidfile", 9) || !strncmp(argv[i], "--rootfs-img", 12) ||
++        !strncmp(argv[i], "--force-cgroupv1", 16)) return 68;
++#endif
+   int ret = 0;
+   struct ds_config cfg;
+   char raw_names[4096] = "";
+@@ -1115,6 +1128,19 @@
+   }
+ 
+   const char *cmd = argv[optind];
++#ifdef DS_ANDROID_SAFE
++  int known = !strcmp(cmd, "start") || !strcmp(cmd, "stop") ||
++              !strcmp(cmd, "restart") || !strcmp(cmd, "pid") ||
++              !strcmp(cmd, "info") || !strcmp(cmd, "show") ||
++              !strcmp(cmd, "run") || !strcmp(cmd, "enter");
++  int creating = !strcmp(cmd, "start") || !strcmp(cmd, "restart");
++  if (!known || multi || !ds_android_safe_identity(&cfg) ||
++      (creating && (!ds_android_safe_config(&cfg) ||
++       (!strcmp(cmd, "restart") && !ds_android_safe_disk_check(cfg.container_name))))) {
++    ds_error("safe Android candidate rejected command/config");
++    ret = 68; goto cleanup;
++  }
++#endif
+ 
+   /* Set up global logging context for centralized logging engine. A
+    * comma-separated list is not a container; ds_multi_stop() sets the name
+--- a/monitor.c
++++ b/monitor.c
+@@ -503,7 +503,9 @@
+        * is already booting, racing its LAN bring-up.  Wire first, then unblock,
+        * so the gateway execs its init with every client cable already present.
+        */
++#ifndef DS_ANDROID_SAFE
+       ds_net_rewire_gateway_clients(cfg->container_name, netns_pid);
++#endif
+ 
+       /* Send handshake to init */
+       struct ds_net_handshake hs;
+@@ -798,6 +800,7 @@
+     }
+ 
+     /* Reload from workspace (canonical path the user edits) */
++    int safe_restart = 1;
+     {
+       free_config_binds(cfg);
+       /* Preserve env_vars across the reboot */
+@@ -807,7 +810,13 @@
+       int old_force_cgv1 = cfg->force_cgroupv1;
+ 
+       struct ds_config reboot_cfg = *cfg;
+-      if (ds_config_load_by_name(cfg->container_name, &reboot_cfg) == 0) {
++#ifdef DS_ANDROID_SAFE
++      if (!ds_android_safe_disk_check(cfg->container_name)) {
++        safe_restart = 0;
++        ds_error("safe canonical config refused before internal restart");
++      }
++#endif
++      if (safe_restart && ds_config_load_by_name(cfg->container_name, &reboot_cfg) == 0) {
+         reboot_cfg.env_vars = saved_vars;
+         reboot_cfg.env_var_count = saved_count;
+         reboot_cfg.env_var_capacity = saved_cap;
+@@ -828,7 +837,14 @@
+           ds_warn("nested_pids changed; requires full stop/start");
+           reboot_cfg.nested_pids = cfg->nested_pids;
+         }
+-        *cfg = reboot_cfg;
++#ifdef DS_ANDROID_SAFE
++        if (!ds_android_safe_config(&reboot_cfg)) {
++          safe_restart = 0;
++          ds_error("safe Android config rejected before internal restart");
++        }
++#endif
++        if (safe_restart)
++          *cfg = reboot_cfg;
+         /* Restore mount point for img-based containers */
+         if (cfg->is_img_mount && cfg->img_mount_point[0]) {
+           safe_strncpy(cfg->rootfs_path, cfg->img_mount_point,
+@@ -837,6 +853,12 @@
+       }
+     }
+ 
++#ifdef DS_ANDROID_SAFE
++    if (!safe_restart) {
++      cleanup_container_resources(cfg, 0, 0, 0);
++      goto monitor_cleanup_and_exit;
++    }
++#endif
+     cfg->reboot_cycle = 1;
+     clock_gettime(CLOCK_BOOTTIME, &cfg->start_time);
+ 
+--- a/net/network.c
++++ b/net/network.c
+@@ -597,6 +597,9 @@
+ }
+ 
+ int fix_networking_host(struct ds_config *cfg) {
++#ifdef DS_ANDROID_SAFE
++  cfg->dns_server_content[0] = 0; return 0;
++#endif
+   ds_log("Configuring host-side networking for %s...", cfg->container_name);
+ 
+   /* Enable IPv4 forwarding */
+--- a/utils.c
++++ b/utils.c
+@@ -1433,6 +1433,9 @@
+ }
+ 
+ void ds_set_selinux_permissive(int enable) {
++#ifdef DS_ANDROID_SAFE
++  (void)enable; return;
++#endif
+   int status = ds_get_selinux_status();
+   if (status == -1) {
+     if (enable)

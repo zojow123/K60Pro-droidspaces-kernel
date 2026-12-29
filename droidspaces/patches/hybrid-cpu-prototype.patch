@@ -1,0 +1,135 @@
+--- a/boot.c
++++ b/boot.c
+@@ -405,7 +405,7 @@
+   /* 11. Setup Cgroups AFTER locking down /sys.
+    * Mounting onto a directory on a RO parent is allowed for root, and it
+    * ensures the sub-mount (tmpfs) is RW and independent of the parent's RO. */
+-  if (setup_cgroups(is_systemd, cfg->force_cgroupv1) < 0) {
++  if (setup_cgroups(is_systemd, cfg->force_cgroupv1, cfg->cpu_quota > 0) < 0) {
+     ds_error("Failed to setup container cgroups.");
+     goto boot_fail;
+   }
+--- a/cgroup.c
++++ b/cgroup.c
+@@ -290,7 +290,12 @@
+   }
+ }
+ 
+-int setup_cgroups(int is_systemd, int force_cgroupv1) {
++#ifdef DS_HYBRID_CPU
++static void mount_v1_controller_hybrid(const char *name, void *arg);
++#endif
++
++int setup_cgroups(int is_systemd, int force_cgroupv1, int hybrid_cpu) {
++  (void)hybrid_cpu;
+   ds_cgroup_host_bootstrap(force_cgroupv1);
+ 
+   if (access("sys/fs/cgroup", F_OK) != 0) {
+@@ -305,10 +310,40 @@
+ 
+   int v2_active = ds_cgroup_host_is_v2() && !force_cgroupv1;
+   int systemd_setup_done = 0;
+-
+-  if (v2_active) {
+-    /* Always mount a fresh cgroup2 hierarchy within the container's
+-     * cgroup namespace. Isolation is handled by the kernel namespace. */
++#ifdef DS_HYBRID_CPU
++  int hybrid = is_systemd && v2_active && hybrid_cpu &&
++               ds_cgroup_has_controller("cpu");
++#else
++  int hybrid = 0;
++#endif
++  if (hybrid) {
++    mkdir_p("sys/fs/cgroup/unified", 0755);
++    if (mount("cgroup2", "sys/fs/cgroup/unified", "cgroup2",
++              MS_NOSUID | MS_NODEV | MS_NOEXEC, NULL) < 0) {
++      ds_error("hybrid: failed to mount unified cgroup2: %s", strerror(errno));
++      return -1;
++    }
++#ifdef DS_HYBRID_CPU
++    each_v1_controller(mount_v1_controller_hybrid, NULL);
++#else
++    each_v1_controller(mount_v1_controller, NULL);
++#endif
++    if (is_systemd && access("sys/fs/cgroup/systemd", F_OK) != 0) {
++      mkdir("sys/fs/cgroup/systemd", 0755);
++      if (v1_mount_mixed("sys/fs/cgroup/systemd", "name=systemd") != 0 &&
++          mount("cgroup", "sys/fs/cgroup/systemd", "cgroup",
++                MS_NOSUID | MS_NODEV | MS_NOEXEC, "none,name=systemd") < 0) {
++        ds_error("hybrid: systemd cgroup mount failed: %s", strerror(errno));
++        return -1;
++      }
++    }
++    if (access("sys/fs/cgroup/cpu/cgroup.procs", F_OK) != 0 ||
++        access("sys/fs/cgroup/unified/cgroup.controllers", F_OK) != 0) {
++      ds_error("hybrid: cgroup layout incomplete");
++      return -1;
++    }
++    systemd_setup_done = 1;
++  } else if (v2_active) {
+     if (mount("cgroup2", "sys/fs/cgroup", "cgroup2",
+               MS_NOSUID | MS_NODEV | MS_NOEXEC, NULL) == 0) {
+       systemd_setup_done = 1;
+@@ -316,9 +351,8 @@
+       ds_error("Failed to mount cgroup2: %s", strerror(errno));
+     }
+   } else {
+-    /* V1 PATH (force_cgroupv1): Synthesize fresh mounts for all controllers. */
+     each_v1_controller(mount_v1_controller, NULL);
+-    systemd_setup_done = 1; /* handled via systemd named cgroup below */
++    systemd_setup_done = 1;
+   }
+ 
+   /* Ensure a systemd cgroup hierarchy exists for systemd containers.
+@@ -467,6 +501,27 @@
+   v1_mount_missing("name=systemd", "none,name=systemd");
+   v1_each(cfg->container_name, V1_CREATE);
+ }
++
++#ifdef DS_HYBRID_CPU
++/* Keep pids on cgroup2; mount only the other v1 controllers on the host. */
++static void v1_mount_missing_nonpids(const char *name, void *arg) {
++  (void)arg;
++  if (!strcmp(name, "pids") && ds_cgroup_host_is_v2())
++    return;
++  v1_mount_missing(name, name);
++}
++static void v1_setup_hybrid(struct ds_config *cfg) {
++  each_v1_controller(v1_mount_missing_nonpids, NULL);
++  v1_mount_missing("name=systemd", "none,name=systemd");
++  v1_each(cfg->container_name, V1_CREATE);
++}
++static void mount_v1_controller_hybrid(const char *name, void *arg) {
++  (void)arg;
++  if (!strcmp(name, "pids") && ds_cgroup_host_is_v2())
++    return;
++  mount_v1_controller(name, arg);
++}
++#endif
+ 
+ /* Build this boot's cgroups from nothing and write the limits into them.
+  *
+@@ -498,6 +553,12 @@
+ #endif
+   ds_cgroup_cleanup_container(cfg->container_name);
+ 
++#ifdef DS_HYBRID_CPU
++  int hybrid_v1 = cfg->cpu_quota > 0 && !cfg->force_cgroupv1 && ds_cgroup_host_is_v2();
++  if (hybrid_v1)
++    v1_setup_hybrid(cfg);
++  else
++#endif
+   if (cfg->force_cgroupv1 || !ds_cgroup_host_is_v2())
+     v1_setup(cfg);
+ 
+--- a/include/droidspace.h
++++ b/include/droidspace.h
+@@ -716,7 +716,7 @@
+ int ds_cgroup_kernel_supports_v2(void);
+ int ds_cgroup_host_is_v2(void);
+ int ds_cgroup_has_controller(const char *name);
+-int setup_cgroups(int is_systemd, int force_cgroupv1);
++int setup_cgroups(int is_systemd, int force_cgroupv1, int hybrid_cpu);
+ void ds_cgroup_host_bootstrap(int force_cgroupv1);
+ int ds_cgroup_attach(const char *container_name);
+ /* Remove the entire /sys/fs/cgroup/droidspaces/<name>/ subtree on stop. */

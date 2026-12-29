@@ -1,0 +1,179 @@
+STAGE 546814 0o40700 p3safe-3e-20261229
+CMD ('invalid',) 68 [[1;31m-[0m] safe Android candidate rejected command/config
+
+NAME_REFUSED 68 [[1;31m-[0m] safe: reserved name or external configuration
+[[1;31m-[0m] safe Android candidate rejected command/config
+
+CMD ('--rootfs=/data/local/pids3safe/Containers/p3-live/rootfs', '--net=nat', '--nested-pids=on', '--pids-limit=192', 'start') 68 [[1;31m-[0m] safe profile refuses option: net
+[[1;31m-[0m] safe Android candidate rejected command/config
+
+CMD ('--rootfs=/data/local/pids3safe/Containers/p3-live/rootfs', '--net=none', '--nested-pids=on', '--pids-limit=192', '--selinux-permissive', 'start') 68 [[1;31m-[0m] safe profile refuses option: selinux
+[[1;31m-[0m] safe Android candidate rejected command/config
+
+REFUSALS_OK
+CMD ('--rootfs=/data/local/pids3safe/Containers/p3-live/rootfs', '--net=none', '--nested-pids=on', '--pids-limit=192', 'start') 0 [1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
+
+[[1;32m+[0m] Configuration persisted to [1m/data/local/pids3safe/Containers/p3-live/container.config[0m
+[[1;32m+[0m] Container started with PID 6463 (Monitor: 6460)
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+[[1;32m+[0m] Booting 'p3-live' (init: /sbin/init)...
+
+[1;32mHost:[0m Android aarch64
+
+[1;32mContainer:[0m p3-live (RUNNING)
+  PID: 6463
+  Hostname: p3-live
+
+[1;32mFeatures:[0m
+  Networking: none
+  SELinux: Enforcing
+
+[1;32mResources:[0m
+  PIDs   : 192
+
+[[1;32m+[0m] Container 'p3-live' is running in background.
+[[1;32m+[0m] Use 'su -c "/data/local/pids3safe/bin/droidspaces --name='p3-live' enter"' to connect.
+
+CMD ('stop',) 0 [[1;32m+[0m] Stopping container 'p3-live' (PID 6463)...
+[[1;32m+[0m] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[[1;32m+[0m] Container 'p3-live' stopped.
+
+QUICK_STOP_OK 6463 6462
+CMD ('--rootfs=/data/local/pids3safe/Containers/p3-live/rootfs', '--net=none', '--nested-pids=on', '--pids-limit=192', 'start') 0 [1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
+
+[[1;32m+[0m] Container started with PID 6544 (Monitor: 6537)
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+[[1;32m+[0m] Booting 'p3-live' (init: /sbin/init)...
+
+[1;32mHost:[0m Android aarch64
+
+[1;32mContainer:[0m p3-live (RUNNING)
+  PID: 6544
+  Hostname: p3-live
+
+[1;32mFeatures:[0m
+  Networking: none
+  SELinux: Enforcing
+
+[1;32mResources:[0m
+  PIDs   : 192
+
+[[1;32m+[0m] Container 'p3-live' is running in background.
+[[1;32m+[0m] Use 'su -c "/data/local/pids3safe/bin/droidspaces --name='p3-live' enter"' to connect.
+
+READY ['SYSTEMD_STARTED', '4:memory:/', '3:cpuset:/', '2:cpu:/', '1:blkio:/', '0::/init.scope', '4:memory:/', '3:cpuset:/', '2:cpu:/', '1:blkio:/', '0::/system.slice/qa.service', 'pids', 'pids', 'pids', '8', 'workers=7 errno=11', 'LIMIT_OK']
+PIDS 6541 6544
+NO_GLOBAL_LOG_AND_IP_OK
+CMD ('run', '--', '/bin/sh', '/docktest') 0 pids=true cgroup=2 driver=systemd
+sha256:02b50b158fb01c1a225151ced84795d3e1b94ad3825ad33b39ed1b82026fc235
+b3b030ac33a2b619916370b48d23b5436e32f0f8ccf6f4940b8d389711061714
+pid=127 pids=8
+workers=7 errno=11
+LIMIT_OK
+/sys/fs/cgroup/system.slice/docker-b3b030ac33a2b619916370b48d23b5436e32f0f8ccf6f4940b8d389711061714.scope
+8
+max 1
+inner
+DOCKER_DONE
+
+DOCKER_INNER_OK outer_max0
+CMD ('run', '--', '/usr/bin/systemctl', '--force', 'reboot') 0 
+REBOOT_CMD 0
+READY ['SYSTEMD_STARTED', '4:memory:/', '3:cpuset:/', '2:cpu:/', '1:blkio:/', '0::/init.scope', '4:memory:/', '3:cpuset:/', '2:cpu:/', '1:blkio:/', '0::/system.slice/qa.service', 'pids', 'pids', 'pids', '8', 'workers=7 errno=11', 'LIMIT_OK']
+INTERNAL_RESTART_OK 7025 7031
+CMD ('restart',) 0 [[1;32m+[0m] Restarting container p3-live...
+[[1;32m+[0m] Stopping container 'p3-live' (PID 7031)...
+[[1;32m+[0m] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[[1;32m+[0m] Container 'p3-live' stopped.
+
+[1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
+
+[[1;32m+[0m] Container started with PID 7123 (Monitor: 7121)
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+[[1;32m+[0m] Booting 'p3-live' (init: /sbin/init)...
+
+[1;32mHost:[0m Android aarch64
+
+[1;32mContainer:[0m p3-live (RUNNING)
+  PID: 7123
+  Hostname: p3-live
+
+[1;32mFeatures:[0m
+  Networking: none
+  SELinux: Enforcing
+
+[1;32mResources:[0m
+  PIDs   : 192
+
+[[1;32m+[0m] Container 'p3-live' is running in background.
+[[1;32m+[0m] Use 'su -c "/data/local/pids3safe/bin/droidspaces --name='p3-live' enter"' to connect.
+
+READY ['SYSTEMD_STARTED', '4:memory:/', '3:cpuset:/', '2:cpu:/', '1:blkio:/', '0::/init.scope', '4:memory:/', '3:cpuset:/', '2:cpu:/', '1:blkio:/', '0::/system.slice/qa.service', 'pids', 'pids', 'pids', '8', 'workers=7 errno=11', 'LIMIT_OK']
+CLI_RESTART_OK 7122 7123
+CMD ('restart',) 68 [[1;31m-[0m] safe profile refuses option: selinux
+[[1;31m-[0m] safe Android candidate rejected command/config
+
+POISON_RESTART_REFUSED_KEPT_RUNNING 7123
+CMD ('stop',) 0 [[1;32m+[0m] Stopping container 'p3-live' (PID 7123)...
+[[1;32m+[0m] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[[1;32m+[0m] Container 'p3-live' stopped.
+
+STOP_AFTER_POISON_OK
+CMD ('--rootfs=/data/local/pids3safe/Containers/p3-live/rootfs', '--net=none', '--nested-pids=on', '--pids-limit=192', 'start') 0 [1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
+
+[[1;32m+[0m] Container started with PID 7253 (Monitor: 7251)
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+[[1;32m+[0m] Booting 'p3-live' (init: /sbin/init)...
+
+[1;32mHost:[0m Android aarch64
+
+[1;32mContainer:[0m p3-live (RUNNING)
+  PID: 7253
+  Hostname: p3-live
+
+[1;32mFeatures:[0m
+  Networking: none
+  SELinux: Enforcing
+
+[1;32mResources:[0m
+  PIDs   : 192
+
+[[1;32m+[0m] Container 'p3-live' is running in background.
+[[1;32m+[0m] Use 'su -c "/data/local/pids3safe/bin/droidspaces --name='p3-live' enter"' to connect.
+
+READY ['SYSTEMD_STARTED', '4:memory:/', '3:cpuset:/', '2:cpu:/', '1:blkio:/', '0::/init.scope', '4:memory:/', '3:cpuset:/', '2:cpu:/', '1:blkio:/', '0::/system.slice/qa.service', 'pids', 'pids', 'pids', '8', 'workers=7 errno=11', 'LIMIT_OK']
+PIDS 7252 7253
+CMD ('run', '--', '/usr/bin/systemctl', '--force', 'reboot') 0 
+UNSAFE_INTERNAL_REBOOT_ABORTED
+CMD ('--rootfs=/data/local/pids3safe/Containers/p3-live/rootfs', '--net=none', '--nested-pids=on', '--pids-limit=192', 'start') 0 [1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
+
+[[1;32m+[0m] Container started with PID 7289 (Monitor: 7287)
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+[[1;32m+[0m] Booting 'p3-live' (init: /sbin/init)...
+
+[1;32mHost:[0m Android aarch64
+
+[1;32mContainer:[0m p3-live (RUNNING)
+  PID: 7289
+  Hostname: p3-live
+
+[1;32mFeatures:[0m
+  Networking: none
+  SELinux: Enforcing
+
+[1;32mResources:[0m
+  PIDs   : 192
+
+[[1;32m+[0m] Container 'p3-live' is running in background.
+[[1;32m+[0m] Use 'su -c "/data/local/pids3safe/bin/droidspaces --name='p3-live' enter"' to connect.
+
+READY ['SYSTEMD_STARTED', '4:memory:/', '3:cpuset:/', '2:cpu:/', '1:blkio:/', '0::/init.scope', '4:memory:/', '3:cpuset:/', '2:cpu:/', '1:blkio:/', '0::/system.slice/qa.service', 'pids', 'pids', 'pids', '8', 'workers=7 errno=11', 'LIMIT_OK']
+PIDS 7288 7289
+CMD ('stop',) 0 [[1;32m+[0m] Stopping container 'p3-live' (PID 7289)...
+[[1;32m+[0m] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[[1;32m+[0m] Container 'p3-live' stopped.
+
+CMD ('pid',) 1 NONE
+
+FINAL_NONE (1, 'NONE\n')
+SAFE_DEVICE_PASS
