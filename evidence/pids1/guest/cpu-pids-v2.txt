@@ -1,0 +1,8 @@
+Bounded guest log excerpt; complete raw log sha256: 1c056ad80393d20636a4cff665e083848b450762be39bc8562655a6bc0a9fba5
+PIDS_VM_START v2 CPU-PIDs
+PIDS_VM_CPU_READBACK v2 group=/cg/p quota=50000 period=100000 pids=1
+PIDS_VM_CPU_READBACK v2 group=/cg/p/leaf quota=25000 period=100000 pids=1
+PIDS_VM_CPU_WORKER_PASS: EAGAIN and bounded work
+PIDS_VM_CPU_DELTA v2 nr_throttled=0->14 pids.events=0->1
+PIDS_VM_PASS v2
+reboot: Power down

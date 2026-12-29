@@ -39,3 +39,13 @@ Third run with REQUIRE_CLONE3=1: both boot assertions and required clone3 marker
 1e05634beddc9bbfddf369df807fa5161ab2c3d08c3c9aac11f287ca65fe393c  run-guest.sh
 a9cb8c05d9fa5673e279bcda7d277b1c1f8bf9ea22970956bb7e7150d3e8901d  logs-clone3-required/v1.log
 178a83b081cc03ad200661589ca7f3e1431a35ecec8be1014c9de5d8a87c6637  logs-clone3-required/v2.log
+
+Combined CPU-1 + PIDs regression: same generic Image, separate rootfs and logs, v1/v2 PASS; both normal QEMU exit 0.
+v1 leaf throttle 0->15; pids.events 0->1. v2 leaf throttle 0->14; pids.events 0->1.
+1a3fd0520caa68d9bf7cf9efac143fc02181ca7198e5aa322c21a90a2518aef8  CPU-PIDS.md
+bb03fd0ce7a7e6d1b3620a9fd814bfc89899d8a2ee7079d97a15da27b576546e  cpu-pids-worker.c
+b7535c88a7737ea0ea5e6f9eadc33617778e1d9a6c15e6c76717e5eb9958999c  guest-init-cpu-pids.sh
+fb86734a8a504686c67a936ce8e13188be79b5e280220a56041581f65914e509  cpu-pids-worker.arm64
+f676049cc9ec8a717e3c233138b2bc9f127b4f99bdfc7d8639ae8dee3127032d  rootfs-cpu-pids.cpio.gz
+8e7ddd9e9cd02ea0e6ed22a5b9e18100e15ea6ae8f30e4956e9e0b7b50135971  logs-cpu-pids/v1.log
+1c056ad80393d20636a4cff665e083848b450762be39bc8562655a6bc0a9fba5  logs-cpu-pids/v2.log

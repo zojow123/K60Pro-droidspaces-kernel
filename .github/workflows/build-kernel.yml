@@ -20,6 +20,8 @@ concurrency:
 
 jobs:
   kernel:
+    # The PIDs candidate uses a separate, manual, evidence-only job below.
+    if: github.ref != 'refs/heads/experiment/pids-1-local'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
@@ -75,5 +77,74 @@ jobs:
         with:
           name: socrates-hyperos-droidspaces-${{ github.run_number }}
           path: dist/
+          if-no-files-found: warn
+          retention-days: 7
+
+  pids1:
+    name: PIDs-1 full ARM64/KMI gate (evidence only)
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/experiment/pids-1-local' && github.repository == 'zojow123/K60Pro-droidspaces-kernel'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify CPU-1 ancestry and the original Run 4 benchmark artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor dcccbf796bc0936e80a5d34282c10e1c616b9566 HEAD
+          reference="$RUNNER_TEMP/pids1-run4"
+          mkdir "$reference"
+          gh run download 52375812841 --repo zojow123/K60Pro-droidspaces-kernel \
+            --name socrates-hyperos-droidspaces-4 --dir "$reference"
+          python3 -B scripts/verify_cpu1.py "$reference" --run4
+          printf 'PIDS1_RUN4=%s\n' "$reference" >> "$GITHUB_ENV"
+      - name: Run the offline unit gates
+        run: |
+          python3 -B -m unittest discover -s tests -v
+          python3 -B -m unittest discover -s tests/pids -v
+      - name: Prepare disposable runner and genuine pahole 1.25
+        run: |
+          set -euo pipefail
+          bash scripts/prepare-runner.sh
+          test "$(pahole --version)" = 'v1.25'
+      - name: Fetch locked source and compiler
+        run: bash scripts/prepare.sh
+      - name: Reserve memory for the full LTO link
+        run: |
+          set -euo pipefail
+          available=$(df -B1 --output=avail . | tail -1)
+          swap_gib=$(( available / 1073741824 - 18 ))
+          (( swap_gib <= 24 )) || swap_gib=24
+          (( swap_gib >= 8 )) || { echo 'BLOCK: less than 18 GiB output plus 8 GiB swap'; exit 1; }
+          sudo install -m 600 /dev/null /swapfile-pids1
+          sudo fallocate -l "${swap_gib}G" /swapfile-pids1
+          sudo mkswap /swapfile-pids1
+          sudo swapon /swapfile-pids1
+      - name: Build the full device configuration and compare against verified Run 4
+        env:
+          JOBS: '4'
+        run: bash experiments/pids1/build.sh --full
+      - name: Upload only diagnostics and metadata (never a flashable file)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pids1-evidence-only-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            dist-pids1/pids1-abi-gate.json
+            dist-pids1/abi-report.json
+            dist-pids1/Module.symvers
+            dist-pids1/config.diff
+            dist-pids1/kernel.config
+            dist-pids1/compiler.txt
+            dist-pids1/utsrelease.h
+            dist-pids1/SHA256SUMS
+            dist-pids1/build.log
           if-no-files-found: warn
           retention-days: 7

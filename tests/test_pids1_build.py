@@ -18,6 +18,18 @@ class PidsBuild(unittest.TestCase):
         r = subprocess.run(['bash','scripts/package.sh'],cwd=ROOT,env=env,capture_output=True,text=True)
         self.assertNotEqual(r.returncode,0); self.assertIn('no flash ZIP',r.stderr)
 
+    def test_ci_pids_is_manual_readonly_and_no_binary_upload(self):
+        workflow=(ROOT/'.github/workflows/build-kernel.yml').read_text()
+        job=workflow.split('\n  pids1:\n',1)[1]
+        self.assertIn("github.event_name == 'workflow_dispatch'",job)
+        self.assertIn("github.ref == 'refs/heads/experiment/pids-1-local'",job)
+        self.assertIn('persist-credentials: false',job)
+        self.assertIn('scripts/verify_cpu1.py "$reference" --run4',job)
+        self.assertIn('experiments/pids1/build.sh --full',job)
+        upload=job.split('          path: |',1)[1]
+        self.assertNotIn('dist-pids1/Image',upload);self.assertNotIn('*.zip',upload)
+        self.assertNotIn('scripts/package.sh',job);self.assertNotIn('contents: write',job)
+
     def test_pids_explicit_profile(self):
         env = {**os.environ,'GITHUB_REF':'refs/heads/scratch','KERNEL_PROFILE':'pids1'}
         r = subprocess.check_output(['bash','-c','source scripts/profile.sh; echo "$profile"'],cwd=ROOT,env=env,text=True)
