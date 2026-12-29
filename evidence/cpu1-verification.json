@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "device": "socrates",
+  "model": "22127RK46C",
+  "rom": "OS3.0.304.0.WMKCNXM",
+  "android": 16,
+  "kernel_release": "5.15.194-android13-8-00019-gf4321180a397-ab15212794",
+  "candidate": {
+    "ci_run_id": 52375812841,
+    "branch": "experiment/cpu-1",
+    "commit": "c34253ae23a63ea014629b1b2b83c52c418416f4",
+    "image_bytes": 48871936,
+    "image_sha256": "a84aaf204bd3db86a9acbdfdc06b721ffc0a89a596c0e2767a47d934ecbc16d5",
+    "config": {"CFS_BANDWIDTH": "y", "CGROUP_PIDS": "n"},
+    "packaging": "Image and evidence only; no flash ZIP",
+    "source_archive_sha256": "2fc6186a575976dcdae08faeb8e545882a4dab087488684635dd843d2585711d",
+    "compiler_archive_sha256": "1b53900a29c7c6b495b275ed092f8cee8c482c71801e5583b5271df48c3c1908"
+  },
+  "baseline": {
+    "name": "Run 3",
+    "ci_run_id": 41277137434,
+    "image_sha256": "b58f7c59e1da6144b19f75dce03654a27e3a2067ef35cde32f1e83bccc2f40e4"
+  },
+  "btf": {
+    "run3_sha256": "c1b8f6590b97bf17a612dd9fda7356e112dcef7a19c7c9108b624a776cf755a4",
+    "run4_sha256": "61a39f1159414bc0b48b37ffdf6be00aa1626931460a9c1d31ac688e75603ea3",
+    "named_struct_union_common": 10618,
+    "named_struct_union_changed": 0,
+    "added": ["cfs_schedulable_data", "ds_bandwidth", "ds_group", "ds_queue", "ds_runtime"],
+    "removed": [],
+    "scope": "bounded signature diagnostic, not a proof of full equivalence"
+  },
+  "modules": {
+    "abi_catalog": 404,
+    "matched_import_symbols": 3063,
+    "crc_mismatches": 0,
+    "unclassified_missing_imports": 0,
+    "external_classified_symbols": 1502,
+    "device_loaded": 401,
+    "matched_by_runtime_build_id": 400,
+    "not_crc_verified": ["kernelsu"],
+    "live_module_names_unchanged": true
+  },
+  "runtime": {
+    "booted_candidate_by_btf_sha256": true,
+    "selinux": "enforcing",
+    "kernelsu_loaded": true,
+    "host_uid": 0,
+    "taint": 13828,
+    "boot_warnings": {"spmi_pmic_arb": 5, "device_links": 1, "page_alloc": 1, "enable_irq": 1},
+    "warning_baseline_available": false,
+    "production_limits_changed": false
+  },
+  "host_cgroup_v1": {
+    "clock": "CLOCK_BOOTTIME",
+    "workers_per_group": 4,
+    "valid_windows": [
+      {"target_cores": 0.1, "measured_cores": 0.0971, "suspend_delta": 0},
+      {"target_cores": 0.25, "measured_cores": 0.2437, "suspend_delta": 0},
+      {"target_cores": 0.5, "measured_cores": 0.4999, "suspend_delta": 0},
+      {"target_cores": 1.0, "measured_cores": 1.0026, "suspend_delta": 0},
+      {"target_cores": 2.0, "measured_cores": 1.9867, "suspend_delta": 0}
+    ],
+    "excluded_windows": [
+      {"target_cores": 1.0, "measured_cores": 0.7039, "suspend_delta": 1, "reason": "sleep during measurement"}
+    ],
+    "nested_parent_0_5": {"children_quota": [0.4, 0.4], "measured_cores": 0.4997},
+    "invalid_child_above_parent_rejected": true,
+    "affinity_cpu0_4_7": [0.2496, 0.4985, 0.2501],
+    "unlimited_cpu0": 0.9836,
+    "churn_short_groups": 192,
+    "churn_throttled_groups": 48,
+    "churn_post_measured_cores": 0.4983,
+    "cpu_groups_after": 25,
+    "ds_group_slab_after": 168
+  },
+  "droidspaces_v7_1_0": {
+    "mode": "native CLI --cpus on isolated temporary containers",
+    "containers": 3,
+    "clock": "CLOCK_BOOTTIME",
+    "windows": [
+      {"cpus": 0.25, "quota_us": 25000, "period_us": 100000, "measured_cores": 0.24980, "throttled_periods": 50, "periods": 50, "suspend_delta": 0},
+      {"cpus": 0.5, "quota_us": 50000, "period_us": 100000, "measured_cores": 0.50070, "throttled_periods": 50, "periods": 50, "suspend_delta": 0},
+      {"cpus": 1.5, "quota_us": 150000, "period_us": 100000, "measured_cores": 1.49886, "throttled_periods": 50, "periods": 50, "suspend_delta": 0}
+    ],
+    "cgroup_path": "/dev/cpuctl/droidspaces/<name>",
+    "scope": "Android host v1 container total; not nested Docker delegation",
+    "cleanup_verified": true,
+    "production_container_pid_and_config_unchanged": true
+  },
+  "gpu_and_embedding": {
+    "gpu": "Adreno 740 / Turnip Mesa 26.3.0-devel",
+    "vulkan_compute_elements_checked": 1024,
+    "vulkan_compute_elements_passed": 1024,
+    "embedding_requests": 2,
+    "embedding_dimensions": 1024,
+    "dsp_fd_present": true,
+    "note": "service health checked; per-operator NPU attribution not profiled"
+  },
+  "limitations": [
+    "functional acceptance only, no 24-72 hour soak claim",
+    "no K60 production container resource limits applied",
+    "KernelSU loaded but no verified module CRC evidence"
+  ]
+}

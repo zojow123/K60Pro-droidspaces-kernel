@@ -1,0 +1,8 @@
+{
+  "kernel": {
+    "archive_sha256": "2fc6186a575976dcdae08faeb8e545882a4dab087488684635dd843d2585711d"
+  },
+  "toolchain": {
+    "archive_sha256": "1b53900a29c7c6b495b275ed092f8cee8c482c71801e5583b5271df48c3c1908"
+  }
+}

@@ -7,3 +7,19 @@ backups/
 ref/
 *.tar.gz
 artifacts/
+
+# Local diagnostics, credentials and device materials; never publish these.
+__pycache__/
+*.py[cod]
+*.img
+*.bin
+*.ko
+*.apk
+*.zip
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.env
+*.log
+known_hosts
