@@ -144,7 +144,7 @@ A PASS in one hierarchy does not imply the other hierarchy passed.
 | Worker command protocol (fork, pthread, release) | PASS |
 | Offline evidence parser: missing/skipped caps, v1/v2 membership, regular-fs rejection | PASS (4 tests) |
 | Native cgroup v1/v2 | Host Python acceptance not run on the host. Independent bounded ARM64 QEMU guest boots passed both hierarchies, including migration, eight bounded two-sibling races per boot, thread/fork failure and cleanup; see [VM replay](vm/README.md). |
-| Droidspaces v7.1.0 | Official CLI controller probe and actual original source apply/readback in ARM64 QEMU passed on v1/v2; this harness is not a container start. See the [final validation matrix](../../evidence/pids1/verification.md) for separate end-to-end results. |
+| Droidspaces v7.1.0 | In two separate ARM64 Linux VM boots, the immutable official CLI passed ordinary start → info → run → stop on v1 and v2; actual init membership, seccomp, cap=16, EAGAIN (11), max event 0→1, restored baseline and full cleanup were independently verified. [Replay and captured evidence](vm-droidspaces/ordinary/README.md). Separate minimal guests also passed the CLI controller probe and original upstream-source apply/readback. |
 | K60 Pro stock ABI, boot, vendor modules, stress/long-run | Outside these tests; require separate build/hardware evidence |
 
 No K60 Pro connection, runtime package installation, kernel flash,

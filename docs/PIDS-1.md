@@ -48,4 +48,6 @@ python3 -B scripts/verify_pids1_abi.py --candidate /path/to/dist-pids1 \
 
 无需改 v7.1.0 的 CLI 或自己往组里迁进程。原生 `--pids-limit=N`（N ≥16，最多 4194304）已会写控制器所在 v1 或 v2 层级的 `pids.max`。但上游在写入失败时**只告警并放弃限额，容器仍可启动**，因此 `start` 成功或 `check` 显示可用都不够。检查命令按实际容器 init 的 `/proc/<pid>/cgroup` 与 mountinfo 定位承载控制器的容器子树；必须读回目标值，再用有限任务观察 `pids.current`、被拒绝的 fork 和 `pids.events`，退出后计数恢复。详见[可执行验收协议及 v7.1.0 逐行依据](../tests/pids/README.md)。
 
+**已验证普通 Linux 整容器流程：** 在同源 ARM64 虚拟机上分别使用普通 v2 和强制 v1，官方 7.1.0 完成 start、info、run、stop；两次都从实际 init 的成员关系读回 16，fork 在 16 个任务封顶时被拒，退出和停止后正确回收。[两轮完整流程的复现方式](../tests/pids/vm-droidspaces/ordinary/README.md)。
+
 真机验证另需匹配的 K60 Pro、同 ROM 和恢复条件。完成受限的 VM 或主机测试，不等于已验证 Android 宿主的 cgroup 所有权/委派、v1/v2 实际挂载、SELinux、厂商模块加载、CPU-1 配额回归、休眠、反复启停及长期稳定性。本开发包无可刷镜像。

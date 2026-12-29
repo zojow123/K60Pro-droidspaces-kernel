@@ -1,0 +1,12 @@
+Ordinary CLI isolated ARM64 Linux guest, v2. Selected serial evidence.
+Unedited serial SHA-256 f2f3eeaf66855e7520a4c7457ffb4afcda6853b2637838552e90542fd16d7397
+
+DS_ORDINARY_CHECK subset={"version": "7.1.0", "requirements_met": 1, "pids_limit": 1}
+DS_ORDINARY_INFO subset={"host_platform": "Linux", "host_arch": "aarch64", "name": "pids-test-ordinary", "pid": 70, "pids_limit": 16, "force_cgroup_v1": 0}
+DS_ORDINARY_INIT_PID 70 group=0::/droidspaces/pids-test-ordinary baseline=2 max=16 seccomp=2
+cgroup: fork rejected by pids controller in /droidspaces/pids-test-ordinary
+{"spawned":12,"errno":11}
+DS_ORDINARY_ENFORCEMENT_PASS max=16 baseline=2 events_before=0 events_peak=1
+DS_ORDINARY_CLEANUP_PASS
+DS_ORDINARY_VM_PASS v2 (actual ordinary CLI start/run/stop)
+reboot: Power down
