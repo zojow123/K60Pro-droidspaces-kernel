@@ -7,3 +7,6 @@ backups/
 ref/
 *.tar.gz
 artifacts/
+/out-pids1/
+/dist-pids1/
+__pycache__/

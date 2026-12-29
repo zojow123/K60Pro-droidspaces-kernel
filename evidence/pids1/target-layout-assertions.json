@@ -1,0 +1,31 @@
+{
+  "status": "PASS_TARGET_COMPILE_ASSERTIONS_ONLY",
+  "architecture": "aarch64",
+  "reference_btf_sha256": "61a39f1159414bc0b48b37ffdf6be00aa1626931460a9c1d31ac688e75603ea3",
+  "config_sha256": "d1318f456c4da2907ba08d06e6fd3206398083ea945e9cd4962fbfd7482e253a",
+  "reference_image_sha256": "a84aaf204bd3db86a9acbdfdc06b721ffc0a89a596c0e2767a47d934ecbc16d5",
+  "records": [
+    "cgroup",
+    "cgroup_root",
+    "css_set",
+    "cgroup_subsys_state",
+    "cgroup_subsys",
+    "cgroup_taskset",
+    "css_task_iter",
+    "cgroup_namespace",
+    "task_struct",
+    "module",
+    "task_group",
+    "rq",
+    "cfs_rq",
+    "sched_entity"
+  ],
+  "size_or_direct_named_byte_offset_assertions": 563,
+  "public_id_array_width_private_count_assertions": 13,
+  "total_passed_compile_assertions": 576,
+  "omitted_anonymous_or_bit_field_members": 21,
+  "probe_source_sha256": "02b8db0add3daae946436d8727388e6739affdaa0bdc2a0ac64e77d7edd69e18",
+  "object_format": "LLVM bitcode under Full LTO",
+  "probe_object_sha256_this_build": "f48033fb7ee87e99d11769521c44a99e3b2ca1c41fe422f71d8dc1b304fbc3b7",
+  "scope": "direct addressable fields plus sizeof in 14 selected aggregates under actual target config; no proof of full KMI/BTF or device safety"
+}

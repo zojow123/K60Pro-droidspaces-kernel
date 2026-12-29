@@ -1,0 +1,41 @@
+ARM64 QEMU generic native cgroup regression (not a physical K60 test)
+Locked ACK commit: bce84c40a40be5a627fa563399c00689829c705a
+Project baseline: dcccbf796bc0936e80a5d34282c10e1c616b9566
+Sidecar patch:
+cf7e19fc8637298454c39bd96da1d9b906945f75be063bc17e8128a0702b7292  experiments/limits/pids-sidecar.patch
+Guest compiler:
+CONFIG_CC_VERSION_TEXT="Android (14054515, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)"
+QEMU version:
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+Both independent guest boots passed and QEMU exited 0; no WARNING/BUG/panic markers.
+Source/config/evidence SHA256:
+d199b327bac37065f2738271f27b76ecaa26aacc7013a13c5f0196dbc20068cf  out/.config
+5e46655eafb24cc902f25c359e608ed17751eaeb25fa37ee0f058670d875ef53  out/arch/arm64/boot/Image
+ad603202b5ccdd58b7788fe4fa4a996bdbb2c0e18463cbe5bdd6c9775393523d  out/vmlinux
+4c7f481934be71354a841a05198d1ed3f3d3a3d6e86f380e333404f531995868  guest-init.sh (original pre-clone3 probe version)
+ded4d69cc4596d600338465e7071b07012ef2914e7f7fce527d031df4f2dbe34  build-guest.sh
+bf1a3d7c7654e403dd9d3c4c22b2eb96df791c9b749901682443e371fb8ef97a  pids-worker.arm64
+44ad3f8c4b93d38a1d80f3aa8ca4435d0e5f0b772a85b540e5d0e583e1a648a4  rootfs.cpio.gz
+3b5e5c7c3beddfa7d279eb3c0c5e9fe0a3d0526b1c0e6069a9207972774a6773  build.log
+95126ff4407a3ce5638f735358da6648bdb07d9f11420d85ecd9d0585e23f689  logs/v1.log
+1f70639f8dfe00cdf1ca0001e373b5f5ca4e8c4c1b2d03882433cc259819335c  logs/v2.log
+Debian official repository index checksums (InRelease verified by sqv against distro keyring):
+bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870  InRelease
+be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412  Packages.xz
+5b9a010e6730e4019e90fcb81c92ad59f061955890d691b7d111637d3f8d3dab  Packages.arm64.xz
+Signer fingerprints observed: 04B54C3CDCA79751B16BC6B5225629DF75B188BD 41587F7DB8C774BCCF131416762F67A0B2C39DE4 B8B80B5B623EAB6AD8775C45B7C5D7D6350947F8
+
+Additional clone3 v2 direct destination probe: successful second test boot set after adding optional binary.
+Both repeated v1/v2 tests and clone3 marker passed with QEMU exit 0 and no warning/BUG/panic markers.
+6adbad44c704c32c2b950273a208e9835378dff97cca9ff0b31c18861bbe4c62  guest-init.sh
+bc680a71d7d90132a463db997eec4ba5f4b1cfff3bdf538947d0b9a818671491  make-guest-root.sh
+57aa1678b440efbc8905ba1b886980158e943a45eacc6abd4faf5f261a81bc77  run-guest.sh
+430691e6f72341b7a6f90748d00ea13567cc119d3c6bfd63b6c0592e86966dc6  rootfs-clone3.cpio.gz
+30b188fa30fe552b7aa006e844dbc9c7419acd2139ab0bed008f00bfd4b981fd  logs-clone3/v1.log
+c7fd1c8c51dcf11dd2f6af02617b9614592e5b82c09577f79476a9d60b173190  logs-clone3/v2.log
+f3b1e620ee2ace8eab70a48e57c1770b441e97983b339209923d28f25841f391  clone_into.c
+d1a460938a57d8e4696e189d7737bb905b249cfa1ad9fb7c4cde94014e450023  clone-into.arm64
+Third run with REQUIRE_CLONE3=1: both boot assertions and required clone3 marker PASS, QEMU exit 0.
+1e05634beddc9bbfddf369df807fa5161ab2c3d08c3c9aac11f287ca65fe393c  run-guest.sh
+a9cb8c05d9fa5673e279bcda7d277b1c1f8bf9ea22970956bb7e7150d3e8901d  logs-clone3-required/v1.log
+178a83b081cc03ad200661589ca7f3e1431a35ecec8be1014c9de5d8a87c6637  logs-clone3-required/v2.log

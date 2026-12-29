@@ -1,0 +1,8 @@
+Bounded guest log excerpt; complete raw log sha256: c7fd1c8c51dcf11dd2f6af02617b9614592e5b82c09577f79476a9d60b173190
+PIDS_VM_START v2 5.15.194+
+PIDS_VM_CASE v2 fork-thread-parent-events PASS
+PIDS_VM_CASE v2 leaf-migration PASS
+PIDS_VM_CASE v2 bounded-siblings-8 PASS
+PIDS_VM_CLONE_INTO_PASS: cap=0 rejects, target+ancestor charged, second EAGAIN, release/reuse
+PIDS_VM_PASS v2
+reboot: Power down

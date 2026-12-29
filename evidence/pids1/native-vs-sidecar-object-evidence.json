@@ -1,0 +1,103 @@
+{
+  "scope": "Actual target-object genksyms result using the same pinned ACK, exact Android r563880c and pahole 1.25; no kernel Image or runtime test. Ordinary native PIDs branch is deliberately not flash-ready.",
+  "normal_native": {
+    "config_delta": [
+      " CGROUP_PIDS n -> y",
+      "+CGROUP_PIDS_K60_KABI n"
+    ],
+    "config_sha256": "f3da7dc39354173863f5de9066df7b702f32da2c0cecdfe13c98c19bcb42abd6",
+    "object_sha256": "bde669e16e59ae8c441aac26fc1478d131f930b078c23605f48c10e286c6537a",
+    "symversions_sha256": "9152ad1e1da0c4007fc37257499befcb6420d62520aa053608f9860ff86d9782",
+    "export_count": 16,
+    "matching": 9,
+    "crc_values": {
+      "is_module_sig_enforced": "0xd6fde043",
+      "register_module_notifier": "0xf353a698",
+      "unregister_module_notifier": "0x6a5ecb18",
+      "__module_put_and_exit": "0xa9635ac6",
+      "__tracepoint_module_get": "0xe8b5c3c3",
+      "__traceiter_module_get": "0x5a361837",
+      "__SCK__tp_func_module_get": "0x739fd00f",
+      "module_refcount": "0x6adcbd82",
+      "__symbol_put": "0x6e9dd606",
+      "symbol_put_addr": "0x66d87d38",
+      "__module_get": "0xd0e1d627",
+      "try_module_get": "0xa426ee3f",
+      "module_put": "0x33ae920b",
+      "__symbol_get": "0x868784cb",
+      "android_debug_for_each_module": "0x1840ff6f",
+      "module_layout": "0x5d2efd73"
+    }
+  },
+  "kabi_sidecar": {
+    "config_delta": [
+      " CGROUP_PIDS n -> y",
+      "+CGROUP_PIDS_K60_KABI y"
+    ],
+    "config_sha256": "d1318f456c4da2907ba08d06e6fd3206398083ea945e9cd4962fbfd7482e253a",
+    "object_sha256": "30570fe5b64d44f4de030496e5f6c40d689a57ccc8e7380dc4f73a13591f1033",
+    "symversions_sha256": "fe2a38de63b63e3d24c95211af566343db8beec597dc0417ef698c7967c0cd6b",
+    "export_count": 16,
+    "matching": 16,
+    "crc_values": {
+      "is_module_sig_enforced": "0xd6fde043",
+      "register_module_notifier": "0xf353a698",
+      "unregister_module_notifier": "0x6a5ecb18",
+      "__module_put_and_exit": "0x640a64b6",
+      "__tracepoint_module_get": "0xe8b5c3c3",
+      "__traceiter_module_get": "0x898a9ef1",
+      "__SCK__tp_func_module_get": "0x739fd00f",
+      "module_refcount": "0x9b4bc5ca",
+      "__symbol_put": "0x6e9dd606",
+      "symbol_put_addr": "0x66d87d38",
+      "__module_get": "0x2176ae6f",
+      "try_module_get": "0x55b19677",
+      "module_put": "0xc239ea43",
+      "__symbol_get": "0x868784cb",
+      "android_debug_for_each_module": "0x1840ff6f",
+      "module_layout": "0x0222dd63"
+    }
+  },
+  "native_crc_differences": {
+    "__module_put_and_exit": {
+      "run4": "0x640a64b6",
+      "native": "0xa9635ac6",
+      "sidecar": "0x640a64b6"
+    },
+    "__traceiter_module_get": {
+      "run4": "0x898a9ef1",
+      "native": "0x5a361837",
+      "sidecar": "0x898a9ef1"
+    },
+    "module_refcount": {
+      "run4": "0x9b4bc5ca",
+      "native": "0x6adcbd82",
+      "sidecar": "0x9b4bc5ca"
+    },
+    "__module_get": {
+      "run4": "0x2176ae6f",
+      "native": "0xd0e1d627",
+      "sidecar": "0x2176ae6f"
+    },
+    "try_module_get": {
+      "run4": "0x55b19677",
+      "native": "0xa426ee3f",
+      "sidecar": "0x55b19677"
+    },
+    "module_put": {
+      "run4": "0xc239ea43",
+      "native": "0x33ae920b",
+      "sidecar": "0xc239ea43"
+    },
+    "module_layout": {
+      "run4": "0x0222dd63",
+      "native": "0x5d2efd73",
+      "sidecar": "0x0222dd63"
+    }
+  },
+  "module_layout": {
+    "run4": "0x0222dd63",
+    "native": "0x5d2efd73",
+    "sidecar": "0x0222dd63"
+  }
+}

@@ -5,6 +5,9 @@ cd "$(dirname "$0")/.."
 ROOT="$PWD"
 source scripts/profile.sh
 python3 -B -m unittest discover -s tests -q
+if [[ $profile == pids1 ]]; then
+  exec bash experiments/pids1/build.sh --full
+fi
 if [[ $profile == cpu1 ]]; then
   exec bash experiments/limits/build_cpu.sh
 fi

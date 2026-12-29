@@ -1,0 +1,7 @@
+Bounded guest log excerpt; complete raw log sha256: 30b188fa30fe552b7aa006e844dbc9c7419acd2139ab0bed008f00bfd4b981fd
+PIDS_VM_START v1 5.15.194+
+PIDS_VM_CASE v1 fork-thread-parent-events PASS
+PIDS_VM_CASE v1 leaf-migration PASS
+PIDS_VM_CASE v1 bounded-siblings-8 PASS
+PIDS_VM_PASS v1
+reboot: Power down

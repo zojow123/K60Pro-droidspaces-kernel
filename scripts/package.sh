@@ -4,6 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
 source scripts/profile.sh
+if [[ $profile == pids1 || -e dist-pids1 || -e out-pids1 ]]; then
+  echo 'PIDS-1 is source/verification only: no flash ZIP will be generated.' >&2; exit 1
+fi
 if [[ $profile == cpu1 ]]; then
   exec python3 -B scripts/verify_cpu1.py dist
 fi

@@ -1,0 +1,38 @@
+{
+  "reference": "real experiment/cpu-1 Run 4 returned from GitHub Actions; nine pinned artifact digests verified",
+  "run_url": "https://github.com/zojow123/K60Pro-droidspaces-kernel/actions/runs/52375812841",
+  "pinned_manifest_path": "experiments/limits/run4.sha256",
+  "kernel_archive_sha256": "2fc6186a575976dcdae08faeb8e545882a4dab087488684635dd843d2585711d",
+  "ack_git_tree": "31181efd61d6fdb9875093eb33bc299c4a3618b3",
+  "vendor_modules": 404,
+  "matching_import_crcs": 3063,
+  "crc_mismatch_count": 0,
+  "classified_external_imports": 1502,
+  "run4_historical_actually_loaded_modules": 401,
+  "base_btf_sha256": "61a39f1159414bc0b48b37ffdf6be00aa1626931460a9c1d31ac688e75603ea3",
+  "reference_named_groups": 10623,
+  "reference_named_variants": 10644,
+  "historical_run3_run4_common_layouts": 10618,
+  "public_subsystem_ids": {
+    "cpuset_cgrp_id": 0,
+    "cpu_cgrp_id": 1,
+    "cpuacct_cgrp_id": 2,
+    "io_cgrp_id": 3,
+    "memory_cgrp_id": 4,
+    "freezer_cgrp_id": 5,
+    "net_prio_cgrp_id": 6,
+    "CGROUP_SUBSYS_COUNT": 7
+  },
+  "selected_record_sizes_bytes": {
+    "module": 960,
+    "task_struct": 4608,
+    "css_set": 424,
+    "cgroup_subsys_state": 232,
+    "cgroup": 2400,
+    "cgroup_root": 6616,
+    "cgroup_subsys": 240
+  },
+  "vmlinux_exports": 15459,
+  "all_symvers_exports": 15469,
+  "cpu1_image_compiler_archive_sha256": "1b53900a29c7c6b495b275ed092f8cee8c482c71801e5583b5271df48c3c1908"
+}
