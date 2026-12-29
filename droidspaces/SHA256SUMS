@@ -1,6 +1,7 @@
-7ab1a39147aa0b7d726fbd6068e20e62fbf4df01cfa3ef3f174375ddc14be250  ./README.md
-214fb94707674514664f21c096a622fcb09a6499880f6026b33e514571a4c50f  ./docs/CPU-HYBRID-RESEARCH.md
+fecb8c8938c2888d8c3282bdb32da91189c78945ab4b29c12e81db57e2896f65  ./README.md
+369aa5027b1bb2ae40424a5e66379cc42d173ba73e6d35c0b60cc432f725f7f6  ./docs/CPU-HYBRID-RESEARCH.md
 31feb9bbface5ed80af8f4e17e17356a26bf48a0245b6a0264eff5954c1f74c3  ./docs/MAINTENANCE.md
+3cd5ea8759dd729ef05a29e34a75dd96e11fc3752b0581fca036a7a43fe968f8  ./docs/OPTION-C-PLAN.md
 bc9bf827d8c33446cab103fbe4b02ec2d5b3cfed401b2a4f99874951cfc29d36  ./docs/PIDS-3E-RESULTS.md
 d26b58a3efad298f178be90d57a55cae3c501d247f137e0ebdc222d195d2d3ef  ./docs/PIDS-CONFIG-ROLLOUT.md
 1cdbda6b431e2ba1131edcac2124380ba314c9f6ecbef2fed9195dffacca2880  ./docs/SWITCH-RESULTS.md
@@ -9,6 +10,7 @@ d26b58a3efad298f178be90d57a55cae3c501d247f137e0ebdc222d195d2d3ef  ./docs/PIDS-CO
 27cf7637c3a0ea6e02a9a142431c097983c8a2a72196f26d7d4e20c2bf6e8392  ./evidence/k60-cpu-baseline.log
 15e2d56b15d7be2c6d3f913b0954ab666ceb7e79aa6e69ab51c79ef4ef418fbb  ./evidence/k60-switch-after.log
 a98584eb416601b59cd011312d68647ac0c94af06b6077dc56edcfe316878bce  ./evidence/k60-switch-cleanup.log
+1e6fe56c659a6dbb7d9fafd0c7d80436cdc80da160a10a5ff77375523f2c41f8  ./evidence/option-c-full-v1.log
 f4681fd355bb1b64f393cfe774fac567837878da9c896edab20d448c2858f9ec  ./evidence/pids3e-k60-guarded.log
 4ca8244da80c0a6015283743a716bb863506a0f8bc1259a0f633a5a10f9c5ba0  ./evidence/pids3e-vm-safe.log
 5a38e97bbd0649ad800af2791759c33885838aa15b175dd0234ef90dfad8b5e0  ./evidence/pids3g-docker-probe-start.log

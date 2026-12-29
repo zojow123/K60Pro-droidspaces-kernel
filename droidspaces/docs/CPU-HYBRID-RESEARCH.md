@@ -36,3 +36,14 @@ Hybrid 下端 Docker `pids=false`，`--pids-limit=8` 输出 warning “kernel do
 1. 保持当前纯 v2 PIDs，另给 server/gpu 设置外层 CPU quota（CPU-1 内核已支持，需维护重启；不提供 Docker 内独立 --cpus）。
 2. 为只偏 CPU 隔离的容器提供可选 hybrid 模式（需再处理内层 PIDs 方案，不能直接替换 server/gpu）。
 3. 要同时原生支持二者，需要内核层改变 cgroup 控制器分配或 Docker/systemd 对混合层级的支持；仅 Droidspaces 用户空间无法无回退地完成。
+
+## 方案 C 初步验证：全 v1 cgroup 布局（适用于 CPU + PIDs 同时原生支持）
+
+在另一个 QEMU 测试中，使用不带 HYBRID 宏的普通 Droidspaces，以 `--force-cgroupv1 --cpus=1 --pids-limit=192` 启动，并让 host 提供全 v1 cgroup（CPU + PIDs 等）。结果 `v1burn.log`：
+
+- Docker info：`cgroup=1 driver=systemd pids=true cfs=true`。
+- 临时容器 `--pids-limit=8 --cpus=0.5 /probe`：HostConfig `pids=8 nano=500000000`，输出 `workers=7 errno=11 LIMIT_OK`；实际 host v1 PIDs scope `pids.max=8 current=1 events=max 1`。
+- 同布局 `--pids-limit=8 --cpus=0.5` 运行 `/burn`：host CPU scope `cpu.cfs_quota_us=50000 period=100000`，4 秒内 `nr_throttled 36 -> 76`（+40），说明内层 Docker CPU 带宽限制实际生效。
+- 清理后 `DS stop` 正常退出（rc 0）。
+
+结论：若能在 K60 启动时把 pids 控制器留给 v1（而不是开启 cgroup2 pids），全 v1 布局可能同时提供 Docker 原生 CPU 和 PIDs，**无需新增内核代码**；但需要重启和维护窗口，并迁移现有配置（`force_cgroupv1=1`、移除 `nested_pids`、保留 `pids_limit`）。当前生产仍为 v2，未执行。详见 `OPTION-C-PLAN.md`。

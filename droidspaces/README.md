@@ -25,6 +25,8 @@ Production checks: Docker healthy, 8790 health, relay HTTP 200, nested pids dele
 
 The host exposes CPU on cgroup v1 and PIDs on cgroup v2. A hybrid layout in QEMU made Docker `--cpus=0.5` enforce CPU (inner scope quota 50000/100000, nr_throttled increased) but Docker then uses cgroup v1 and discards native `--pids-limit`. Therefore hybrid was not deployed to production; see `docs/CPU-HYBRID-RESEARCH.md`.
 
+A follow-up QEMU prototype with a full-v1 layout (CPU + PIDs on cgroup v1) made Docker report `cgroup=1 pids=true cfs=true`, accepted both `--pids-limit=8 --cpus=0.5`, enforced PIDs (`workers=7 errno=11`, `pids.max=8`, `events=max 1`) and CPU throttling (`nr_throttled 36 -> 76`). This is only an offline feasibility result for Option C; it requires a boot-time controller allocation change and reboot on K60, so production remains v2 PIDs. See `docs/OPTION-C-PLAN.md` and `evidence/option-c-full-v1.log`.
+
 ## Scope/notes
 
 - No credentials, raw device partitions, production rootfs archives or CAS diagnostics are included.
