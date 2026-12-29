@@ -18,10 +18,13 @@ class PidsBuild(unittest.TestCase):
         r = subprocess.run(['bash','scripts/package.sh'],cwd=ROOT,env=env,capture_output=True,text=True)
         self.assertNotEqual(r.returncode,0); self.assertIn('no flash ZIP',r.stderr)
 
-    def test_ci_pids_is_manual_readonly_and_no_binary_upload(self):
+    def test_ci_pids_is_explicit_readonly_and_no_binary_upload(self):
         workflow=(ROOT/'.github/workflows/build-kernel.yml').read_text()
         job=workflow.split('\n  pids1:\n',1)[1]
         self.assertIn("github.event_name == 'workflow_dispatch'",job)
+        self.assertIn("github.event_name == 'push' && contains(github.event.head_commit.message, '[pids1-ci]')",job)
+        self.assertIn("github.repository == 'zojow123/K60Pro-droidspaces-kernel'",job)
+        self.assertIn('branches: [main, experiment/pids-1-local]',workflow)
         self.assertIn("github.ref == 'refs/heads/experiment/pids-1-local'",job)
         self.assertIn('persist-credentials: false',job)
         self.assertIn('scripts/verify_cpu1.py "$reference" --run4',job)

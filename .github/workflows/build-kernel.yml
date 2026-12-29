@@ -3,7 +3,7 @@ name: Build socrates HyperOS Droidspaces kernel
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, experiment/pids-1-local]
     paths:
       - '.github/workflows/build-kernel.yml'
       - 'config/**'
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   kernel:
-    # The PIDs candidate uses a separate, manual, evidence-only job below.
+    # The PIDs candidate uses a separate, explicitly requested, evidence-only job below.
     if: github.ref != 'refs/heads/experiment/pids-1-local'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
@@ -82,7 +82,13 @@ jobs:
 
   pids1:
     name: PIDs-1 full ARM64/KMI gate (evidence only)
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/experiment/pids-1-local' && github.repository == 'zojow123/K60Pro-droidspaces-kernel'
+    # A branch-only push with an explicit request marker is an alternative to
+    # workflow_dispatch; ordinary pushes still skip the costly experiment.
+    if: >-
+      github.ref == 'refs/heads/experiment/pids-1-local' &&
+      github.repository == 'zojow123/K60Pro-droidspaces-kernel' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && contains(github.event.head_commit.message, '[pids1-ci]')))
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     permissions:

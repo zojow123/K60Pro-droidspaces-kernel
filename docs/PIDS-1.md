@@ -40,7 +40,7 @@ python3 -B scripts/verify_pids1_abi.py --candidate /path/to/dist-pids1 \
 
 ### 手动 CI（本轮没有运行）
 
-已在仓库**既有** `build-kernel.yml` 中为同名本地实验分支准备独立只读作业，不改默认分支的构建流程。仅当所有者将 `experiment/pids-1-local` 主动推至原仓库并手动触发对应分支时才会走 PIDs 作业；普通 push、PR 或 `main` 不会触发它。它先下载原仓库 Run 4，用九项散列锁定，接着检查实际 pahole、完整编译设备配置并运行离线 ABI 门槛，只上传诊断材料，无 Image、刷机 ZIP 或发布。若 GitHub 已清理历史工件，步骤失败是预期行为；可在自有 Linux 构建机用之前校验保存的原版 Run 4 目录，不允许以其他基线替代。
+已在仓库**既有** `build-kernel.yml` 中为同名本地实验分支准备独立只读作业，不改默认分支的构建流程。仅在所有者指定的原仓库和 `experiment/pids-1-local` 分支上，以手动触发或明确包含 `[pids1-ci]` 的提交推送来启动 PIDs 作业。普通 push、PR 或 `main` 不会启动该实验作业。它先下载原仓库 Run 4，用九项散列锁定，接着检查实际 pahole、完整编译设备配置并运行离线 ABI 门槛，只上传诊断材料，无 Image、刷机 ZIP 或发布。若 GitHub 已清理历史工件，步骤失败是预期行为；可在自有 Linux 构建机用之前校验保存的原版 Run 4 目录，不允许以其他基线替代。
 
 ## Droidspaces 使用语义及实机门槛
 
