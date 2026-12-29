@@ -1,0 +1,259 @@
+--- base/include/linux/cgroup_subsys.h
++++ new/include/linux/cgroup_subsys.h
+@@ -29,7 +29,7 @@
+ SUBSYS(memory)
+ #endif
+ 
+-#if IS_ENABLED(CONFIG_CGROUP_DEVICE)
++#if IS_ENABLED(CONFIG_CGROUP_DEVICE) && !IS_ENABLED(CONFIG_CGROUP_PIDS_K60_KABI)
+ SUBSYS(devices)
+ #endif
+ 
+--- base/kernel/cgroup/cgroup-internal.h
++++ new/kernel/cgroup/cgroup-internal.h
+@@ -173,9 +173,17 @@
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
+ enum {
+ 	pids_cgrp_id = CGROUP_SUBSYS_COUNT,
++#ifdef CONFIG_CGROUP_DEVICE
++	devices_cgrp_id,
++#endif
+ 	CGROUP_SUBSYS_COUNT_ALL,
++	K60_SLOTS = CGROUP_SUBSYS_COUNT_ALL - CGROUP_SUBSYS_COUNT,
+ };
+ extern struct cgroup_subsys pids_cgrp_subsys;
++#ifdef CONFIG_CGROUP_DEVICE
++extern struct cgroup_subsys devices_cgrp_subsys;
++struct cgroup_subsys_state *k60_devices_css(struct css_set *cset);
++#endif
+ #else
+ #define CGROUP_SUBSYS_COUNT_ALL CGROUP_SUBSYS_COUNT
+ #endif
+@@ -198,18 +206,18 @@
+ 	struct css_set *owner;
+ };
+ 
+-struct css_set_with_pids {
++struct css_set_with_private {
+ 	struct css_set cset;
+-	struct css_set_pids_slot pids;
++	struct css_set_pids_slot slots[K60_SLOTS];
+ };
+ 
+-struct cgroup_root_with_pids {
++struct cgroup_root_with_private {
+ 	struct cgroup_root root;
+-	struct cgroup_pids_slot pids;
++	struct cgroup_pids_slot slots[K60_SLOTS];
+ };
+ 
+-#define CSS_SET_ALLOC_SIZE sizeof(struct css_set_with_pids)
+-#define CGROUP_ROOT_ALLOC_SIZE sizeof(struct cgroup_root_with_pids)
++#define CSS_SET_ALLOC_SIZE sizeof(struct css_set_with_private)
++#define CGROUP_ROOT_ALLOC_SIZE sizeof(struct cgroup_root_with_private)
+ 
+ /* Lvalue form keeps the __rcu type for publish and dereference operations. */
+ struct cgroup_subsys_state __rcu **
+--- base/kernel/cgroup/cgroup.c
++++ new/kernel/cgroup/cgroup.c
+@@ -157,7 +157,10 @@
+ #include <linux/cgroup_subsys.h>
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
+ 	SUBSYS(pids)
++#ifdef CONFIG_CGROUP_DEVICE
++	SUBSYS(devices)
+ #endif
++#endif
+ };
+ #undef SUBSYS
+ 
+@@ -167,7 +170,10 @@
+ #include <linux/cgroup_subsys.h>
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
+ 	SUBSYS(pids)
++#ifdef CONFIG_CGROUP_DEVICE
++	SUBSYS(devices)
+ #endif
++#endif
+ };
+ #undef SUBSYS
+ 
+@@ -180,6 +186,10 @@
+ #include <linux/cgroup_subsys.h>
+ #undef SUBSYS
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
++#ifdef CONFIG_CGROUP_DEVICE
++static DEFINE_STATIC_KEY_TRUE(devices_cgrp_subsys_enabled_key);
++static DEFINE_STATIC_KEY_TRUE(devices_cgrp_subsys_on_dfl_key);
++#endif
+ static DEFINE_STATIC_KEY_TRUE(pids_cgrp_subsys_enabled_key);
+ static DEFINE_STATIC_KEY_TRUE(pids_cgrp_subsys_on_dfl_key);
+ #endif
+@@ -189,7 +199,10 @@
+ #include <linux/cgroup_subsys.h>
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
+ 	SUBSYS(pids)
++#ifdef CONFIG_CGROUP_DEVICE
++	SUBSYS(devices)
+ #endif
++#endif
+ };
+ #undef SUBSYS
+ 
+@@ -198,7 +211,10 @@
+ #include <linux/cgroup_subsys.h>
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
+ 	SUBSYS(pids)
++#ifdef CONFIG_CGROUP_DEVICE
++	SUBSYS(devices)
+ #endif
++#endif
+ };
+ #undef SUBSYS
+ 
+@@ -209,18 +225,18 @@
+ EXPORT_SYMBOL_GPL(cgrp_dfl_root);
+ 
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
+-static struct cgroup_pids_slot dfl_pids_slot;
+-static struct css_set_pids_slot init_pids_slot = {
+-	.owner = &init_css_set,
++static struct cgroup_pids_slot dfl_slots[K60_SLOTS];
++static struct css_set_pids_slot init_slots[K60_SLOTS] = {
++	[0 ... K60_SLOTS - 1] = { .owner = &init_css_set },
+ };
+ 
+ static struct cgroup_pids_slot *cgroup_pids_slot(struct cgroup *cgrp)
+ {
+ 	if (cgrp == &cgrp_dfl_root.cgrp)
+-		return &dfl_pids_slot;
++		return dfl_slots;
+ 	if (!cgrp->level)
+-		return &container_of(cgrp->root, struct cgroup_root_with_pids,
+-				     root)->pids;
++		return container_of(cgrp->root, struct cgroup_root_with_private,
++				     root)->slots;
+ 
+ 	/* cgrp->level is immutable; storage follows all ancestor IDs. */
+ 	return (void *)cgrp + struct_size(cgrp, ancestor_ids, cgrp->level + 1);
+@@ -229,31 +245,38 @@
+ static struct css_set_pids_slot *cset_pids_slot(struct css_set *cset)
+ {
+ 	if (cset == &init_css_set)
+-		return &init_pids_slot;
+-	return &container_of(cset, struct css_set_with_pids, cset)->pids;
++		return init_slots;
++	return container_of(cset, struct css_set_with_private, cset)->slots;
+ }
+ 
+ struct cgroup_subsys_state __rcu **
+ cgroup_css_slot(struct cgroup *cgrp, int ssid)
+ {
+-	if (ssid == pids_cgrp_id)
+-		return &cgroup_pids_slot(cgrp)->css;
++	if (ssid >= pids_cgrp_id && ssid < CGROUP_SUBSYS_COUNT_ALL)
++		return &cgroup_pids_slot(cgrp)[ssid - pids_cgrp_id].css;
+ 	return &cgrp->subsys[ssid];
+ }
+ 
+ struct cgroup_subsys_state **css_set_css_slot(struct css_set *cset, int ssid)
+ {
+-	if (ssid == pids_cgrp_id)
+-		return &cset_pids_slot(cset)->css;
++	if (ssid >= pids_cgrp_id && ssid < CGROUP_SUBSYS_COUNT_ALL)
++		return &cset_pids_slot(cset)[ssid - pids_cgrp_id].css;
+ 	return &cset->subsys[ssid];
+ }
++#ifdef CONFIG_CGROUP_DEVICE
++/* Caller holds rcu_read_lock() across lookup and permission check. */
++struct cgroup_subsys_state *k60_devices_css(struct css_set *cset)
++{
++	return cset_css(cset, devices_cgrp_id);
++}
+ #endif
++#endif
+ 
+ static struct list_head *cgroup_ecsets(struct cgroup *cgrp, int ssid)
+ {
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
+-	if (ssid == pids_cgrp_id)
+-		return &cgroup_pids_slot(cgrp)->e_csets;
++	if (ssid >= pids_cgrp_id && ssid < CGROUP_SUBSYS_COUNT_ALL)
++		return &cgroup_pids_slot(cgrp)[ssid - pids_cgrp_id].e_csets;
+ #endif
+ 	return &cgrp->e_csets[ssid];
+ }
+@@ -261,8 +284,8 @@
+ static struct list_head *cset_ecset_node(struct css_set *cset, int ssid)
+ {
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
+-	if (ssid == pids_cgrp_id)
+-		return &cset_pids_slot(cset)->e_cset_node;
++	if (ssid >= pids_cgrp_id && ssid < CGROUP_SUBSYS_COUNT_ALL)
++		return &cset_pids_slot(cset)[ssid - pids_cgrp_id].e_cset_node;
+ #endif
+ 	return &cset->e_cset_node[ssid];
+ }
+@@ -270,7 +293,7 @@
+ static struct css_set *cset_from_ecset_node(struct list_head *node, int ssid)
+ {
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
+-	if (ssid == pids_cgrp_id)
++	if (ssid >= pids_cgrp_id && ssid < CGROUP_SUBSYS_COUNT_ALL)
+ 		return container_of(node, struct css_set_pids_slot, e_cset_node)->owner;
+ #endif
+ 	return container_of(node, struct css_set, e_cset_node[ssid]);
+@@ -1370,7 +1393,10 @@
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
+ 	for_each_subsys(ss, ssid)
+ 		cset_css(cset, ssid) = template[ssid];
+-	cset_pids_slot(cset)->owner = cset;
++	cset_pids_slot(cset)[0].owner = cset;
++#ifdef CONFIG_CGROUP_DEVICE
++	cset_pids_slot(cset)[devices_cgrp_id - pids_cgrp_id].owner = cset;
++#endif
+ #else
+ 	memcpy(cset->subsys, template, sizeof(cset->subsys));
+ #endif
+@@ -5592,9 +5618,9 @@
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
+ 	BUILD_BUG_ON(__alignof__(struct cgroup_pids_slot) > __alignof__(struct cgroup));
+ 	BUILD_BUG_ON(__alignof__(struct cgroup_pids_slot) > __alignof__(u64));
+-	if (bytes > SIZE_MAX - sizeof(struct cgroup_pids_slot))
++	if (bytes > SIZE_MAX - sizeof(struct cgroup_pids_slot[K60_SLOTS]))
+ 		return ERR_PTR(-ENOMEM);
+-	bytes += sizeof(struct cgroup_pids_slot);
++	bytes += sizeof(struct cgroup_pids_slot[K60_SLOTS]);
+ #endif
+ 	cgrp = kzalloc(bytes, GFP_KERNEL);
+ 	if (!cgrp)
+@@ -6087,8 +6113,8 @@
+ 	BUILD_BUG_ON(ARRAY_SIZE(cgroup_subsys_enabled_key) != CGROUP_SUBSYS_COUNT_ALL);
+ 	BUILD_BUG_ON(ARRAY_SIZE(cgroup_subsys_on_dfl_key) != CGROUP_SUBSYS_COUNT_ALL);
+ #ifdef CONFIG_CGROUP_PIDS_K60_KABI
+-	BUILD_BUG_ON(offsetof(struct css_set_with_pids, cset));
+-	BUILD_BUG_ON(offsetof(struct cgroup_root_with_pids, root));
++	BUILD_BUG_ON(offsetof(struct css_set_with_private, cset));
++	BUILD_BUG_ON(offsetof(struct cgroup_root_with_private, root));
+ #endif
+ 	BUG_ON(cgroup_init_cftypes(NULL, cgroup_base_files));
+ 	BUG_ON(cgroup_init_cftypes(NULL, cgroup1_base_files));
+--- base/security/device_cgroup.c
++++ new/security/device_cgroup.c
+@@ -50,9 +50,16 @@
+ 	return s ? container_of(s, struct dev_cgroup, css) : NULL;
+ }
+ 
++#ifdef CONFIG_CGROUP_PIDS_K60_KABI
++extern struct cgroup_subsys_state *k60_devices_css(struct css_set *cset);
++#endif
+ static inline struct dev_cgroup *task_devcgroup(struct task_struct *task)
+ {
++#ifdef CONFIG_CGROUP_PIDS_K60_KABI
++	return css_to_devcgroup(k60_devices_css(task_css_set(task)));
++#else
+ 	return css_to_devcgroup(task_css(task, devices_cgrp_id));
++#endif
+ }
+ 
+ /*
