@@ -3,6 +3,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
+source scripts/profile.sh
+python3 -B -m unittest discover -s tests -q
+if [[ $profile == cpu1 ]]; then
+  exec bash experiments/limits/build_cpu.sh
+fi
+[[ ! -e dist/cpu-sidecar.patch ]] || { echo 'Clean workspace required'; exit 1; }
+python3 scripts/verify_release.py --baseline
 
 readarray -t META < <(python3 - <<'PY'
 import json
@@ -62,25 +69,26 @@ def read(path):
 actual = read('out/.config')
 wanted = read('config/droidspaces.config')
 missing = [(n, actual.get(n), v) for n, v in wanted.items() if actual.get(n) != v]
-assert not missing, f"fragment not applied: {missing}"
+if missing: raise SystemExit(f"fragment not applied: {missing}")
 
 baseline = read('config/device-baseline.config')
 # 必须与基线保持一致的关键编译/加固选项（变了就说明基线被误改）
 for name in ('CONFIG_MODVERSIONS', 'CONFIG_CFI_CLANG', 'CONFIG_LTO_CLANG_FULL',
              'CONFIG_KASAN_HW_TAGS', 'CONFIG_SHADOW_CALL_STACK', 'CONFIG_DEBUG_INFO_BTF',
              'CONFIG_MODULE_SIG_PROTECT', 'CONFIG_MODULE_SIG'):
-    assert actual.get(name) == baseline.get(name) == 'y', (name, actual.get(name), baseline.get(name))
+    if actual.get(name) != 'y' or baseline.get(name) != 'y': raise SystemExit(name)
 # 刻意不动的两项（改了就破坏 kABI）
 for name in ('CONFIG_CFS_BANDWIDTH', 'CONFIG_CGROUP_PIDS'):
-    assert actual.get(name) == baseline.get(name), (name, actual.get(name), baseline.get(name))
+    if actual.get(name) != 'n' or baseline.get(name) != 'n': raise SystemExit(name)
 # 与 Droidspaces 检查项直接相关的必须项
 for name in ('CONFIG_PID_NS', 'CONFIG_IPC_NS', 'CONFIG_SYSVIPC', 'CONFIG_DEVTMPFS',
              'CONFIG_USER_NS', 'CONFIG_POSIX_MQUEUE', 'CONFIG_NETFILTER_XT_MATCH_ADDRTYPE'):
-    assert actual.get(name) == 'y', (name, actual.get(name))
+    if actual.get(name) != 'y': raise SystemExit(name)
 print("== config self-check passed")
 PY
 
 make -C kernel O="$ROOT/out" -j"$JOBS" Image modules 2>&1 | tee dist/build.log
+cmp out/.config dist/kernel.config
 cp out/arch/arm64/boot/Image dist/Image
 cp out/Module.symvers dist/Module.symvers
 cp out/include/generated/utsrelease.h dist/
@@ -93,22 +101,19 @@ lock = json.load(open('config/sources.lock.json'))
 release = Path('dist/utsrelease.h').read_text().split('"')[1]
 print(f"== built UTS_RELEASE: {release}")
 print(f"== device release   : {lock['kernel']['release']}")
-assert release == lock['kernel']['release'], (release, lock['kernel']['release'])
+if release != lock['kernel']['release']:
+    raise SystemExit('UTS_RELEASE mismatch')
 PY
 
 # ---- ABI：与设备 vendor 模块导入符号 CRC 比对 ----
-if [[ -f evidence/vendor-module-versions.json ]]; then
-  python3 scripts/check_module_abi.py dist/Module.symvers evidence/vendor-module-versions.json \
-    --report dist/abi-report.json
-else
-  echo "!! evidence/vendor-module-versions.json missing — ABI 未校验，禁止刷机"
-fi
+python3 scripts/check_module_abi.py dist/Module.symvers evidence/vendor-module-versions.json --report dist/abi-report.json
 
 python3 - <<'PY'
 import hashlib, json, os
 from pathlib import Path
 lock = json.load(open('config/sources.lock.json'))
 files = ['config/device-baseline.config', 'config/droidspaces.config', 'dist/Image']
+files += ['evidence/vendor-module-versions.json', 'dist/abi-report.json', 'dist/Module.symvers', 'dist/kernel.config', 'config/anykernel.sh']
 files += [str(p) for p in Path('patches').glob('*.patch')]
 info = {
     'device': lock['device'], 'rom': lock['rom'],
@@ -117,8 +122,9 @@ info = {
     'ci_commit': os.environ.get('GITHUB_SHA'),
     'ci_run_id': os.environ.get('GITHUB_RUN_ID'),
     'changes': 'Droidspaces GKI fragment + SYSVIPC kABI padding; device .config as baseline',
-    'hashes': {f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files if Path(f).exists()},
+    'hashes': {f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files},
     'validation': 'Built Image + imported symbol CRC comparison; device boot not tested',
 }
 Path('dist/build.json').write_text(json.dumps(info, indent=2) + '\n')
 PY
+python3 scripts/verify_release.py --before-package

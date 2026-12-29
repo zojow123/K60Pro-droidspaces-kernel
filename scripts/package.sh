@@ -3,6 +3,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
+source scripts/profile.sh
+if [[ $profile == cpu1 ]]; then
+  exec python3 -B scripts/verify_cpu1.py dist
+fi
+[[ ! -e dist/cpu-sidecar.patch ]] || { echo 'Refusing CPU-1 ZIP'; exit 1; }
+python3 scripts/verify_release.py --before-package
 readarray -t AK3 < <(python3 - <<'PY'
 import json
 x = json.load(open('config/sources.lock.json'))['anykernel3']
@@ -21,7 +27,12 @@ cp dist/Image .cache/anykernel3/Image
 cp config/anykernel.sh .cache/anykernel3/anykernel.sh
 cp dist/build.json .cache/anykernel3/build.json
 cd .cache/anykernel3
-zip -r9 "$ROOT/dist/$ZIPNAME" . -x '.git/*' '.github/*' 'README.md'
+stage=$(mktemp -d "$ROOT/.cache/package.XXXXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
+zip -r9 "$stage/$ZIPNAME" . -x '.git/*' '.github/*' 'README.md'
 cd "$ROOT/dist"
-sha256sum Image "$ZIPNAME" > SHA256SUMS
-ls -la
+sha256sum Image > "$stage/SHA256SUMS"
+(cd "$stage" && sha256sum "$ZIPNAME" >> SHA256SUMS)
+cd "$ROOT"
+python3 scripts/verify_release.py --archive "$stage"
+mv "$stage/$ZIPNAME" "$stage/SHA256SUMS" dist/

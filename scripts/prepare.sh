@@ -8,23 +8,27 @@ mkdir -p dist kernel toolchain .cache
 readarray -t LOCK < <(python3 - <<'PY'
 import json
 x = json.load(open('config/sources.lock.json'))
+pins = json.load(open('config/archive-checksums.json'))
 k, t = x['kernel'], x['toolchain']
+for section, values in pins.items():
+    if section not in ('kernel', 'toolchain') or not all(isinstance(v, str) for v in values.values()):
+        raise SystemExit('bad archive pin file')
+    k.update(values) if section == 'kernel' else t.update(values)
 for v in (k['archive_url'], k.get('archive_sha256', ''), k['scmversion'],
-          t['archive_url'], t['commit'], t['directory'], t.get('tree', '')):
+          t['archive_url'], t.get('archive_sha256', ''), t['commit'], t['directory'], t.get('tree', '')):
     print(v)
 PY
 )
 K_URL="${LOCK[0]}"; K_SHA="${LOCK[1]}"; SCMVER="${LOCK[2]}"
-T_URL="${LOCK[3]}"; T_COMMIT="${LOCK[4]}"; T_DIR="${LOCK[5]}"; T_TREE="${LOCK[6]}"
+T_URL="${LOCK[3]}"; T_SHA="${LOCK[4]}"; T_COMMIT="${LOCK[5]}"; T_DIR="${LOCK[6]}"; T_TREE="${LOCK[7]}"
 
 # ---------- 1. kernel source ----------
 if [[ ! -f kernel/Makefile ]]; then
   echo "== fetching kernel source: $K_URL"
   curl -fL --retry 3 "$K_URL" -o .cache/kernel-source.tar.gz
+  sha256sum .cache/kernel-source.tar.gz | tee dist/kernel-source.sha256
   if [[ -n "$K_SHA" ]]; then
     printf '%s  %s\n' "$K_SHA" .cache/kernel-source.tar.gz | sha256sum --check
-  else
-    sha256sum .cache/kernel-source.tar.gz | tee dist/kernel-source.sha256
   fi
   tar -xzf .cache/kernel-source.tar.gz --strip-components=1 -C kernel
   rm .cache/kernel-source.tar.gz
@@ -46,7 +50,10 @@ if [[ ! -x "toolchain/${T_DIR}/bin/clang" ]]; then
   echo "== fetching toolchain: ${T_DIR}"
   mkdir -p "toolchain/${T_DIR}"
   curl -fL --retry 3 "$T_URL" -o .cache/clang.tar.gz
-  sha256sum .cache/clang.tar.gz > dist/compiler-archive.sha256
+  sha256sum .cache/clang.tar.gz | tee dist/compiler-archive.sha256
+  if [[ -n "$T_SHA" ]]; then
+    printf '%s  %s\n' "$T_SHA" .cache/clang.tar.gz | sha256sum --check
+  fi
   tar -xzf .cache/clang.tar.gz -C "toolchain/${T_DIR}"
   rm .cache/clang.tar.gz
 fi
