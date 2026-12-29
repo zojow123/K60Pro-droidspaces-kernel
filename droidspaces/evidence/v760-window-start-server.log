@@ -1,0 +1,40 @@
+[1;36m[1mWelcome to [1;37mDroidspaces v7.6.0[1;36m ![0m
+
+[[1;32m+[0m] Configuring host-side networking for server...
+[[1;32m+[0m] Container started with PID 19154 (Monitor: 19151)
+[[1;32m+[0m] Setting up host-side NAT networking for server (PID 19154)...
+[[1;32m+[0m] DHCP Server started on ds-v19154  offer=172.28.172.10
+[[1;32m+[0m] Setting up GPU-only access...
+[[1;32m+[0m] Setting up 1 custom bind mount(s)...
+[[1;32m+[0m] Booting 'server' (init: /sbin/init)...
+
+[1;32mHost:[0m Android aarch64
+
+[1;32mContainer:[0m server (RUNNING)
+  PID: 19154
+  OS: Ubuntu 24.04.5 LTS
+  Hostname: server
+
+[1;32mFeatures:[0m
+  Networking: NAT
+  NAT IP: 172.28.172.10
+  HW access: GPU
+  SELinux: Enforcing
+  Bind mounts: 1 active
+
+[1;32mResources:[0m
+  PIDs   : 4096
+
+[[1;32m+[0m] Container 'server' is running in background.
+[[1;32m+[0m] Use 'su -c "droidspaces --name='server' enter"' to connect.
+SERVER_START_RC=0
+pid=19154
+===cg
+pids.max=4096
+pids.current=53
+pids.events=max 0
+cgroup.controllers=pids
+cgroup.subtree_control=pids
+19116     1 /data/local/Droidspaces/bin/droidspaces daemon
+19151     1 droidspaces --name=server --conf=/data/local/Droidspaces/Containers/server/container.config start
+19153 19151 droidspaces --name=server --conf=/data/local/Droidspaces/Containers/server/container.config start

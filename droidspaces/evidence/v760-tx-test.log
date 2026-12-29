@@ -1,0 +1,161 @@
+RUN runtime_tx.py preflight ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/bin-backup', '--candidate', 'src/output/droidspaces-aarch64', '--candidate-sha256', 'b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd', '--offline'] rc 0
+{
+  "command": "preflight",
+  "ready_for_activation": true,
+  "offline_process_checks_skipped": true,
+  "target": {
+    "sha256": "0318521ab0051787876690cd8731d2cb0b30e8ab7df05851fb0f29acbd080d36",
+    "size": 543528,
+    "mode": 493,
+    "uid": 0,
+    "gid": 0,
+    "selinux_b64": "dTpvYmplY3RfcjphcHBfZGF0YV9maWxlOnMwOmMyMDQsYzI1NyxjNTEyLGM3NjgA"
+  },
+  "candidate": {
+    "sha256": "b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd",
+    "size": 543232
+  },
+  "configs": {
+    "server": {
+      "path": "/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces/Containers/server/container.config",
+      "metadata": {
+        "sha256": "dd4d23749430907f6fbe2f1b8364f33e090a3fac4cac421adff724d424b9b43c",
+        "size": 590,
+        "mode": 420,
+        "uid": 0,
+        "gid": 0,
+        "selinux_b64": "dTpvYmplY3RfcjphcHBfZGF0YV9maWxlOnMwOmMyMDQsYzI1NyxjNTEyLGM3NjgA"
+      }
+    },
+    "gpu": {
+      "path": "/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces/Containers/gpu/container.co
+RUN runtime_tx.py backup ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/bin-backup', '--candidate', 'src/output/droidspaces-aarch64', '--candidate-sha256', 'b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd', '--offline'] rc 0
+BACKUP_OK /data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/bin-backup
+RUN runtime_tx.py activate ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/bin-backup', '--candidate', 'src/output/droidspaces-aarch64', '--candidate-sha256', 'b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd', '--offline', '--fault', 'after-replace'] rc 1
+AUTO_ROLLBACK_OK
+ERROR: activation failed: injected fault after replace
+BIN_AUTO_ROLLBACK_OK
+RUN runtime_tx.py activate ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/bin-backup', '--candidate', 'src/output/droidspaces-aarch64', '--candidate-sha256', 'b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd', '--offline'] rc 0
+ACTIVATED b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd
+BIN_ACTIVATE_OK
+RUN runtime_tx.py rollback ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/bin-backup', '--offline'] rc 0
+ROLLED_BACK 0318521ab0051787876690cd8731d2cb0b30e8ab7df05851fb0f29acbd080d36
+BIN_ROLLBACK_OK
+RUN config_tx_760.py preflight ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-server', '--container', 'server', '--offline'] rc 0
+{
+  "command": "preflight",
+  "container": "server",
+  "config": "/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces/Containers/server/container.config",
+  "desired": {
+    "sha256": "c822215944dfd3770bcccadc4a8113cd6b7b1b6e71b3147652c431cc517302a4",
+    "size": 576,
+    "removed_keys": [
+      "nested_pids"
+    ]
+  },
+  "current": {
+    "sha256": "dd4d23749430907f6fbe2f1b8364f33e090a3fac4cac421adff724d424b9b43c",
+    "size": 590,
+    "mode": 420,
+    "uid": 0,
+    "gid": 0,
+    "selinux_b64": "dTpvYmplY3RfcjphcHBfZGF0YV9maWxlOnMwOmMyMDQsYzI1NyxjNTEyLGM3NjgA"
+  },
+  "ready_for_activation": true,
+  "processes": {
+    "offline_skipped": true
+  },
+  "process_checks_skipped": true
+}
+RUN config_tx_760.py backup ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-server', '--container', 'server', '--offline'] rc 0
+CONFIG_BACKUP_OK /data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-server
+RUN config_tx_760.py activate ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-server', '--container', 'server', '--offline'] rc 1
+ERROR: config drifted from backup original
+CFG_DRIFT_REFUSED server
+RUN config_tx_760.py activate ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-server', '--container', 'server', '--offline', '--fault', 'after-replace'] rc 1
+AUTO_ROLLBACK_OK
+ERROR: activate failed: injected fault
+CFG_AUTO_ROLLBACK_OK server
+RUN config_tx_760.py activate ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-server', '--container', 'server', '--offline'] rc 0
+CONFIG_ACTIVATED server c822215944dfd3770bcccadc4a8113cd6b7b1b6e71b3147652c431cc517302a4
+CFG_ACTIVATE_OK server c822215944dfd3770bcccadc4a8113cd6b7b1b6e71b3147652c431cc517302a4
+RUN config_tx_760.py verify ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-server', '--container', 'server', '--offline'] rc 0
+{
+  "target": {
+    "sha256": "c822215944dfd3770bcccadc4a8113cd6b7b1b6e71b3147652c431cc517302a4",
+    "size": 576,
+    "mode": 420,
+    "uid": 0,
+    "gid": 0,
+    "selinux_b64": "dTpvYmplY3RfcjphcHBfZGF0YV9maWxlOnMwOmMyMDQsYzI1NyxjNTEyLGM3NjgA"
+  },
+  "state": "desired",
+  "container": "server"
+}
+RUN config_tx_760.py rollback ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/bad-server', '--container', 'server', '--offline'] rc 1
+ERROR: backup config content changed
+CFG_BAD_BACKUP_REFUSED server
+RUN config_tx_760.py rollback ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-server', '--container', 'server', '--offline'] rc 0
+CONFIG_ROLLED_BACK server dd4d23749430907f6fbe2f1b8364f33e090a3fac4cac421adff724d424b9b43c
+CFG_ROLLBACK_OK server
+RUN config_tx_760.py preflight ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-gpu', '--container', 'gpu', '--offline'] rc 0
+{
+  "command": "preflight",
+  "container": "gpu",
+  "config": "/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces/Containers/gpu/container.config",
+  "desired": {
+    "sha256": "dbeea579fde102bb384ace9b7dd60b3c489410204dd024aa7be067288a163718",
+    "size": 529,
+    "removed_keys": [
+      "nested_pids"
+    ]
+  },
+  "current": {
+    "sha256": "0461f5a8a8072e376432853f24fda5e95875b7b5ae6d87fbdc2b05b97b9b0e4f",
+    "size": 543,
+    "mode": 420,
+    "uid": 0,
+    "gid": 0,
+    "selinux_b64": "dTpvYmplY3RfcjphcHBfZGF0YV9maWxlOnMwOmMyMDQsYzI1NyxjNTEyLGM3NjgA"
+  },
+  "ready_for_activation": true,
+  "processes": {
+    "offline_skipped": true
+  },
+  "process_checks_skipped": true
+}
+RUN config_tx_760.py backup ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-gpu', '--container', 'gpu', '--offline'] rc 0
+CONFIG_BACKUP_OK /data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-gpu
+RUN config_tx_760.py activate ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-gpu', '--container', 'gpu', '--offline'] rc 1
+ERROR: config drifted from backup original
+CFG_DRIFT_REFUSED gpu
+RUN config_tx_760.py activate ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-gpu', '--container', 'gpu', '--offline', '--fault', 'after-replace'] rc 1
+AUTO_ROLLBACK_OK
+ERROR: activate failed: injected fault
+CFG_AUTO_ROLLBACK_OK gpu
+RUN config_tx_760.py activate ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-gpu', '--container', 'gpu', '--offline'] rc 0
+CONFIG_ACTIVATED gpu dbeea579fde102bb384ace9b7dd60b3c489410204dd024aa7be067288a163718
+CFG_ACTIVATE_OK gpu dbeea579fde102bb384ace9b7dd60b3c489410204dd024aa7be067288a163718
+RUN config_tx_760.py verify ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-gpu', '--container', 'gpu', '--offline'] rc 0
+{
+  "target": {
+    "sha256": "dbeea579fde102bb384ace9b7dd60b3c489410204dd024aa7be067288a163718",
+    "size": 529,
+    "mode": 420,
+    "uid": 0,
+    "gid": 0,
+    "selinux_b64": "dTpvYmplY3RfcjphcHBfZGF0YV9maWxlOnMwOmMyMDQsYzI1NyxjNTEyLGM3NjgA"
+  },
+  "state": "desired",
+  "container": "gpu"
+}
+RUN config_tx_760.py rollback ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/bad-gpu', '--container', 'gpu', '--offline'] rc 1
+ERROR: backup config content changed
+CFG_BAD_BACKUP_REFUSED gpu
+RUN config_tx_760.py rollback ['--root', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/cfg-backup-gpu', '--container', 'gpu', '--offline'] rc 0
+CONFIG_ROLLED_BACK gpu 0461f5a8a8072e376432853f24fda5e95875b7b5ae6d87fbdc2b05b97b9b0e4f
+CFG_ROLLBACK_OK gpu
+RUN config_tx_760.py preflight ['--root', '/data/local/Droidspaces', '--backup-dir', '/data/user/0/app.operit/files/runtime/identities/identity-1797162296222-468d78c4/data/local_workspaces/droidspaces/pids6-upgrade/txtest/b9', '--container', 'server', '--offline'] rc 1
+ERROR: --offline is forbidden on production root
+PROD_OFFLINE_FORBIDDEN
+ALL_UPGRADE_TX_TESTS_PASS

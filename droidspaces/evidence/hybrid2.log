@@ -12,24 +12,15 @@
 [    1.593159] Loaded X.509 cert 'alpinelinux.org: Alpine Linux kernel key: 87fa969a47f3e2a6aa35859eb932a17c95abcd82'
 [    1.622479] Key type .fscrypt registered
 [    1.622506] Key type fscrypt-provisioning registered
-[1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
-
-
-
-[[1;32m+[0m] Configuration persisted to [1m/container.config[0m
-
-[[1;32m+[0m] Configuring host-side networking for hybrid...
-
-[[1;32m+[0m] Container started with PID 376 (Monitor: 372)
-
-[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
-
-[[1;32m+[0m] Detected rootfs/ramfs root - automatically falling back to MS_MOVE+chroot
-
-[[1;32m+[0m] Booting 'hybrid' (init: /sbin/init)...
-
-
-
+[1;36m[1mWelcome to [1;37mDroidspaces v7.1.0[1;36m ![0m
+
+[[1;32m+[0m] Configuration persisted to [1m/container.config[0m
+[[1;32m+[0m] Configuring host-side networking for hybrid...
+[[1;32m+[0m] Container started with PID 376 (Monitor: 372)
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+[[1;32m+[0m] Detected rootfs/ramfs root - automatically falling back to MS_MOVE+chroot
+[[1;32m+[0m] Booting 'hybrid' (init: /sbin/init)...
+
 [1;32mHost:[0m Linux aarch64
 
 [1;32mContainer:[0m hybrid (RUNNING)
@@ -43,10 +34,8 @@
   CPU    : 1.00 cores
   PIDs   : 192
 
-[[1;32m+[0m] Container 'hybrid' is running in background.
-
-[[1;32m+[0m] Use 'sudo /droidspaces --name='hybrid' enter' to connect.
-
+[[1;32m+[0m] Container 'hybrid' is running in background.
+[[1;32m+[0m] Use 'sudo /droidspaces --name='hybrid' enter' to connect.
 [   10.333277] audit: type=1326 audit(1798544803.024:2): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=454 comm="check" exe="/check" sig=31 arch=40000028 syscall=1 compat=1 ip=0x10080 code=0x80000000
 ENGINE_READY
 BEFORE_PIDS_SUBTREE
@@ -72,12 +61,9 @@ SCOPEDIR=/sys/fs/cgroup/droidspaces/hybrid/system.slice/docker-85cd7ea4ce1cba0de
 [0;0mcgroup.freeze[m           [0;0mcgroup.stat[m             [0;0mcpu.stat[m
 [0;0mcgroup.kill[m             [0;0mcgroup.stat.local[m       [0;0mcpu.stat.local[m
 [0;0mcgroup.max.depth[m        [0;0mcgroup.subtree_control[m
-[[1;32m+[0m] Stopping container 'hybrid' (PID 376)...
-
-[[1;32m+[0m] Waiting for graceful shutdown (this may take up to 15 seconds)...
-
-[[1;32m+[0m] Container 'hybrid' stopped.
-
+[[1;32m+[0m] Stopping container 'hybrid' (PID 376)...
+[[1;32m+[0m] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[[1;32m+[0m] Container 'hybrid' stopped.
 HYBRID_PIDS_TEST_END
 VM_END
 [   34.610696] reboot: Power down

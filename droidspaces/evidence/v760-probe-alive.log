@@ -1,0 +1,12 @@
+91b4e5b68241aa58af089d6d1a5bf570a6500c55cee923f6fda444188b412bea
+RUN_RC=0
+ID=91b4e5b68241aa58af089d6d1a5bf570a6500c55cee923f6fda444188b412bea pid=724 pids=8 status=running
+SPAWNED=7
+SCOPE=/proc/1/root/sys/fs/cgroup/droidspaces/server/system.slice/docker-91b4e5b68241aa58af089d6d1a5bf570a6500c55cee923f6fda444188b412bea.scope
+  pids.max=8
+  pids.current=8
+  pids.events=max 0
+===cleanup
+RM_RC=0
+0
+PROBE_DONE

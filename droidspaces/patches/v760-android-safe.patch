@@ -1,0 +1,23 @@
+--- a/src/android/android.c
++++ b/src/android/android.c
+@@ -15,6 +15,10 @@
+ /* Android optimizations */
+ 
+ void android_optimizations(int enable) {
++#ifdef DS_ANDROID_SAFE
++  (void)enable;
++  return;
++#endif
+   if (!is_android())
+     return;
+ 
+@@ -53,6 +57,9 @@
+ /* Data partition remount (for suid support) */
+ 
+ void android_remount_data_suid(void) {
++#ifdef DS_ANDROID_SAFE
++  return;
++#endif
+   if (!is_android())
+     return;
+ 

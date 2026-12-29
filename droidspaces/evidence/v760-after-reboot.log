@@ -1,0 +1,54 @@
+boot=10f8b0a4-3376-4e4c-add7-2352d657deab
+boot_completed=
+===procs
+sh: 2: getprop: not found
+ 1829     1 /data/local/Droidspaces/bin/droidspaces daemon
+ 3663     1 /data/adb/ksu/bin/busybox sh /data/adb/modules/k60-container-guard/service.sh
+ 7473     1 droidspaces --name=server --conf=/data/local/Droidspaces/Containers/server/container.config start
+ 7507  7473 droidspaces --name=server --conf=/data/local/Droidspaces/Containers/server/container.config start
+11180     1 droidspaces --name=gpu --conf=/data/local/Droidspaces/Containers/gpu/container.config start
+11203 11180 droidspaces --name=gpu --conf=/data/local/Droidspaces/Containers/gpu/container.config start
+===bin
+b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd  /proc/1/root/data/local/Droidspaces/bin/droidspaces
+-rwxr-xr-x. 1 root root u:object_r:droidspacesd_exec:s0 543232 Dec 29 20:51 /proc/1/root/data/local/Droidspaces/bin/droidspaces
+===cfg
+dbeea579fde102bb384ace9b7dd60b3c489410204dd024aa7be067288a163718  /proc/1/root/data/local/Droidspaces/Containers/gpu/container.config
+c822215944dfd3770bcccadc4a8113cd6b7b1b6e71b3147652c431cc517302a4  /proc/1/root/data/local/Droidspaces/Containers/server/container.config
+server pidfile=7516
+gpu pidfile=11216
+===cg
+--server
+  pids.max=4096
+  pids.current=127
+  pids.events=max 0
+  cgroup.controllers=pids
+  cgroup.subtree_control=pids
+--gpu
+  pids.max=1024
+  pids.current=29
+  pids.events=max 0
+  cgroup.controllers=pids
+  cgroup.subtree_control=pids
+===guardlog
+[1;32mResources:[0m
+  PIDs   : 1024
+
+[[1;32m+[0m] Container 'gpu' is running in background.
+[[1;32m+[0m] Use 'su -c "droidspaces --name='gpu' enter"' to connect.
+[12-29 20:58:06] gpu restart finished rc=0
+===bootlog
+[2026-12-29 20:58:14] [service] Daemon mode enabled, checking status...
+[2026-12-29 20:58:14] [service] Daemon running (PID 1829)
+[2026-12-29 20:58:14] [service] Scanning for containers with run_at_boot=1...
+[2026-12-29 20:58:21] [service] Starting container: gpu
+Welcome to Droidspaces v7.6.0 !
+
+[-] Container name 'gpu' is already in use by PID 11216.
+[2026-12-29 20:58:21] [service] SUCCESS: gpu (PID: 11216)
+[2026-12-29 20:58:21] [service] Starting container: server
+Welcome to Droidspaces v7.6.0 !
+
+[-] Container name 'server' is already in use by PID 7516.
+[2026-12-29 20:58:21] [service] SUCCESS: server (PID: 7516)
+[2026-12-29 20:58:21] [service] dmesg logger stopped (PID 1820)
+[2026-12-29 20:58:21] [service] Boot Summary: Daemon: 🟢 Running (PID 1829) | 2 started | 0 failed | 0 skipped

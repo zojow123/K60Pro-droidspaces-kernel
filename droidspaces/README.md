@@ -33,3 +33,17 @@ A follow-up QEMU prototype with a full-v1 layout (CPU + PIDs on cgroup v1) made 
 - Production backups are local to the device and should not be uploaded.
 - The Android-safe profile is test-only and must not be installed as a production runtime.
 - Branch is based on the existing `experiment/pids-1-local` kernel documentation/branch. No PR is opened by this publication.
+
+## v7.6.0 upgrade (2026-12-29, stage 1 deployed)
+
+Following an offline evaluation of upstream Droidspaces v7.6.0 (`863eed3c`, 2026-12-16), K60 production was upgraded from the v7.1.0-based fork to v7.6.0 plus two small patches:
+
+- `patches/v760-android-safe.patch` — compile-time `DS_ANDROID_SAFE` guard that skips the Android global side effects (`device_config max_phantom_processes` / `set_sync_disabled_for_tests`, `dumpsys deviceidle`, `/data remount suid`).
+- `patches/v760-systemd-stop.patch` — port of the PIDs-3c stop-signal gate to `src/container/stop.c` (pidfd pin + wait for `SigBlk`, up to half the poll budget). Upstream v7.6.0 still reproduced the 15 s timeout/SIGKILL race: 8/8 immediate stops timed out before the fix, 10/10 stopped gracefully after it.
+- `patches/v760-makefile-android-safe.patch` — adds `ANDROID_SAFE=1` to the build.
+
+Upstream v7.6.0 natively provides what `nested_pids` and the hybrid CPU prototype were for: cgroup2 controller delegation (incl. `pids`), monitor cgroup separation and `--force-cgroupv1`. In QEMU (v2 host) Docker `--pids-limit=8` was enforced by delegation alone, and full-v1 (`--force-cgroupv1` with pids free at boot) enforced both Docker PIDs and CPU quota; when pids is already bound to cgroup2 (K60 boot state), `--force-cgroupv1` loses Docker PIDs, so Option C still needs a boot-time pids-to-v1 hook. Stage 2 (CPU limits) was NOT deployed.
+
+Deployed binary SHA256 `b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd` (543232 bytes, static ARM64, SELinux `u:object_r:droidspacesd_exec:s0` preserved). `nested_pids` was removed from both configs; `pids_limit=4096` (server, SHA256 `c822215944dfd3770bcccadc4a8113cd6b7b1b6e71b3147652c431cc517302a4`) and `pids_limit=1024` (gpu, SHA256 `dbeea579fde102bb384ace9b7dd60b3c489410204dd024aa7be067288a163718`) were kept. After a full device reboot (new boot id `10f8b0a4-3376-4e4c-add7-2352d657deab`) daemon/guard and both containers auto-started, cgroup limits `pids.max=4096/1024` were applied, Docker reported `cgroup=2 pids=true`, uptime-kuma stayed healthy with scope `pids.max=614`, a temporary `--pids-limit=8` probe was refused at fork and removed, 8790 health and relay returned OK. Backups (old binary `35a50cfb…`, old configs with `nested_pids`, manifests) are kept only on-device under `/data/local/Droidspaces-backups/upg6-20261229-1250-{bin,cfg-server,cfg-gpu}`.
+
+See `docs/V760-OFFLINE-EVAL.md`, `docs/V760-UPGRADE-PLAN.md`, `docs/V760-UPGRADE-RESULTS.md`, `tools/config_tx_760.py` and `evidence/v760-*.log`. The earlier v7.1.0-based records above are kept for history.

@@ -1,0 +1,45 @@
+BACKUP_OK /proc/1/root/data/local/Droidspaces-backups/upg6-20261229-1250-bin
+BINBK_RC=0
+CONFIG_BACKUP_OK /proc/1/root/data/local/Droidspaces-backups/upg6-20261229-1250-cfg-server
+SRVBK_RC=0
+CONFIG_BACKUP_OK /proc/1/root/data/local/Droidspaces-backups/upg6-20261229-1250-cfg-gpu
+GPUBK_RC=0
+===dirs
+drwx------.  4 root root 3452 Dec 29 20:51 upg6-20261229-1250-bin
+drwx------.  2 root root 3452 Dec 29 20:51 upg6-20261229-1250-cfg-gpu
+drwx------.  2 root root 3452 Dec 29 20:51 upg6-20261229-1250-cfg-server
+===manifests
+--/proc/1/root/data/local/Droidspaces-backups/upg6-20261229-1250-bin
+total 18
+drwx------. 4 root root 3452 Dec 29 20:51 .
+drwxr-xr-x. 8 root root 3452 Dec 29 20:51 ..
+drwxr-xr-x. 4 root root 3452 Dec 29 20:51 Containers
+drwx------. 2 root root 3452 Dec 29 20:51 bin
+-rw-------. 1 root root  973 Dec 29 20:51 manifest.json
+  "created": "2026-12-29T12:51:00Z",
+      "sha256": "35a50cfb5fbc36382e1faf86b77d78ecc1b497107bac7abd0d1571b77ff4903e",
+      "sha256": "dd4d23749430907f6fbe2f1b8364f33e090a3fac4cac421adff724d424b9b43c",
+      "sha256": "0461f5a8a8072e376432853f24fda5e95875b7b5ae6d87fbdc2b05b97b9b0e4f",
+  "boot_id": "e4a33865-15dc-4173-9f44-3230594bd240"
+--/proc/1/root/data/local/Droidspaces-backups/upg6-20261229-1250-cfg-server
+total 15
+drwx------. 2 root root 3452 Dec 29 20:51 .
+drwxr-xr-x. 8 root root 3452 Dec 29 20:51 ..
+-rw-------. 1 root root  590 Dec 29 20:51 container.config
+-rw-------. 1 root root  692 Dec 29 20:51 manifest.json
+  "created": "2026-12-29T12:51:00Z",
+  "container": "server",
+    "sha256": "dd4d23749430907f6fbe2f1b8364f33e090a3fac4cac421adff724d424b9b43c",
+    "sha256": "c822215944dfd3770bcccadc4a8113cd6b7b1b6e71b3147652c431cc517302a4",
+  "boot_id": "e4a33865-15dc-4173-9f44-3230594bd240"
+--/proc/1/root/data/local/Droidspaces-backups/upg6-20261229-1250-cfg-gpu
+total 15
+drwx------. 2 root root 3452 Dec 29 20:51 .
+drwxr-xr-x. 8 root root 3452 Dec 29 20:51 ..
+-rw-------. 1 root root  543 Dec 29 20:51 container.config
+-rw-------. 1 root root  686 Dec 29 20:51 manifest.json
+  "created": "2026-12-29T12:51:00Z",
+  "container": "gpu",
+    "sha256": "0461f5a8a8072e376432853f24fda5e95875b7b5ae6d87fbdc2b05b97b9b0e4f",
+    "sha256": "dbeea579fde102bb384ace9b7dd60b3c489410204dd024aa7be067288a163718",
+  "boot_id": "e4a33865-15dc-4173-9f44-3230594bd240"

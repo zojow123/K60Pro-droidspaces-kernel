@@ -1,0 +1,42 @@
+[1;36m[1mWelcome to [1;37mDroidspaces v7.6.0[1;36m ![0m
+
+[[1;32m+[0m] Configuring host-side networking for gpu...
+[[1;32m+[0m] Container started with PID 20261 (Monitor: 20257)
+[[1;32m+[0m] Setting up host-side NAT networking for gpu (PID 20261)...
+[[1;32m+[0m] DHCP Server started on ds-v20261  offer=172.28.173.10
+[[1;32m+[0m] Setting up GPU-only access...
+[[1;32m+[0m] Setting up 1 custom bind mount(s)...
+[[1;32m+[0m] Booting 'gpu' (init: /sbin/init)...
+
+[1;32mHost:[0m Android aarch64
+
+[1;32mContainer:[0m gpu (RUNNING)
+  PID: 20261
+  OS: Ubuntu 26.04.1 LTS
+  Hostname: gpu
+
+[1;32mFeatures:[0m
+  Networking: NAT
+  NAT IP: 172.28.173.10
+  HW access: GPU
+  SELinux: Enforcing
+  Bind mounts: 1 active
+
+[1;32mResources:[0m
+  PIDs   : 1024
+
+[[1;32m+[0m] Container 'gpu' is running in background.
+[[1;32m+[0m] Use 'su -c "droidspaces --name='gpu' enter"' to connect.
+GPU_START_RC=0
+pid=20261
+===cg
+pids.max=1024
+pids.current=5
+pids.events=max 0
+cgroup.controllers=pids
+cgroup.subtree_control=pids
+19116     1 /data/local/Droidspaces/bin/droidspaces daemon
+19151     1 droidspaces --name=server --conf=/data/local/Droidspaces/Containers/server/container.config start
+19153 19151 droidspaces --name=server --conf=/data/local/Droidspaces/Containers/server/container.config start
+20257     1 droidspaces --name=gpu --conf=/data/local/Droidspaces/Containers/gpu/container.config start
+20260 20257 droidspaces --name=gpu --conf=/data/local/Droidspaces/Containers/gpu/container.config start

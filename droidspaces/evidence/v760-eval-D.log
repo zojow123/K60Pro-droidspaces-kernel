@@ -1,0 +1,58 @@
+[    0.000000] Linux version 6.18.71-0-virt (buildozer@build-3-23-aarch64) (cc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 16:31:45
+[    0.000000] random: crng init done
+[    0.000000] Kernel command line: console=ttyAMA0 panic=1 pids_ordinary_vm loglevel=6
+[    0.000000] Unknown kernel command line parameters "pids_ordinary_vm", will be passed to user space.
+[    0.032103] VFS: Disk quotas dquot_6.6.0
+[    0.355522] audit: type=2000 audit(0.279:1): state=initialized audit_enabled=0 res=1
+[    0.931874] Initialise system trusted keyrings
+[    1.076671] Key type asymmetric registered
+[    1.076986] Asymmetric key parser 'x509' registered
+[    1.226439] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    1.611234] Loading compiled-in X.509 certificates
+[    1.649603] Loaded X.509 cert 'alpinelinux.org: Alpine Linux kernel key: 87fa969a47f3e2a6aa35859eb932a17c95abcd82'
+[    1.707667] Key type .fscrypt registered
+[    1.707732] Key type fscrypt-provisioning registered
+ROUND=1 GRACEFUL rc=0
+ROUND=1 ELAPSED=1.61
+[+] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[+] Container 'v76q' stopped.
+ROUND=2 GRACEFUL rc=0
+ROUND=2 ELAPSED=0.89
+[+] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[+] Container 'v76q' stopped.
+ROUND=3 GRACEFUL rc=0
+ROUND=3 ELAPSED=1.07
+[+] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[+] Container 'v76q' stopped.
+ROUND=4 GRACEFUL rc=0
+ROUND=4 ELAPSED=1.03
+[+] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[+] Container 'v76q' stopped.
+ROUND=5 GRACEFUL rc=0
+ROUND=5 ELAPSED=1.13
+[+] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[+] Container 'v76q' stopped.
+ROUND=6 GRACEFUL rc=0
+ROUND=6 ELAPSED=1.14
+[+] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[+] Container 'v76q' stopped.
+ROUND=7 GRACEFUL rc=0
+ROUND=7 ELAPSED=0.99
+[+] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[+] Container 'v76q' stopped.
+ROUND=8 GRACEFUL rc=0
+ROUND=8 ELAPSED=1.07
+[+] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[+] Container 'v76q' stopped.
+ROUND=9 GRACEFUL rc=0
+ROUND=9 ELAPSED=0.77
+[+] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[+] Container 'v76q' stopped.
+ROUND=10 GRACEFUL rc=0
+ROUND=10 ELAPSED=0.53
+[+] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[+] Container 'v76q' stopped.
+QUICKRESULT fails=0
+V76QUICK_END
+VM_END
+[   21.087188] reboot: Power down

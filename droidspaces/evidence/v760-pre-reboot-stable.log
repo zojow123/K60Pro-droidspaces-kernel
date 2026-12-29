@@ -1,0 +1,23 @@
+e4a33865-15dc-4173-9f44-3230594bd240
+===procs
+19116     1 /data/local/Droidspaces/bin/droidspaces daemon
+19151     1 droidspaces --name=server --conf=/data/local/Droidspaces/Containers/server/container.config start
+19153 19151 droidspaces --name=server --conf=/data/local/Droidspaces/Containers/server/container.config start
+20257     1 droidspaces --name=gpu --conf=/data/local/Droidspaces/Containers/gpu/container.config start
+20260 20257 droidspaces --name=gpu --conf=/data/local/Droidspaces/Containers/gpu/container.config start
+22355     1 sh /data/adb/modules/k60-container-guard/service.sh
+===cg
+server pids.max=4096
+ pids.current=125
+ pids.events=max 0
+gpu pids.max=1024
+ pids.current=31
+ pids.events=max 0
+===guardlog
+[12-29 19:34:50] guard start (pid 17298)
+[12-29 19:34:50] boot_completed, watching containers
+[12-29 20:53:09] guard start (pid 22355)
+[12-29 20:53:09] boot_completed, watching containers
+===bin
+b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd  /proc/1/root/data/local/Droidspaces/bin/droidspaces
+-rwxr-xr-x. 1 root root u:object_r:droidspacesd_exec:s0 543232 Dec 29 20:51 /proc/1/root/data/local/Droidspaces/bin/droidspaces

@@ -1,0 +1,72 @@
+[    0.000000] Linux version 6.18.71-0-virt (buildozer@build-3-23-aarch64) (cc (Alpine 15.2.0) 15.2.0, GNU ld (GNU Binutils) 2.45.1) #1-Alpine SMP PREEMPT_DYNAMIC 2026-12-23 16:31:45
+[    0.000000] random: crng init done
+[    0.000000] Kernel command line: console=ttyAMA0 panic=1 pids_ordinary_vm loglevel=6
+[    0.000000] Unknown kernel command line parameters "pids_ordinary_vm", will be passed to user space.
+[    0.022977] VFS: Disk quotas dquot_6.6.0
+[    0.269430] audit: type=2000 audit(0.212:1): state=initialized audit_enabled=0 res=1
+[    0.713021] Initialise system trusted keyrings
+[    0.812947] Key type asymmetric registered
+[    0.813125] Asymmetric key parser 'x509' registered
+[    0.908849] pci-host-generic 4010000000.pcie: Memory resource size exceeds max for 32 bits
+[    1.190936] Loading compiled-in X.509 certificates
+[    2.131897] Loaded X.509 cert 'alpinelinux.org: Alpine Linux kernel key: 87fa969a47f3e2a6aa35859eb932a17c95abcd82'
+[    2.178771] Key type .fscrypt registered
+[    2.178819] Key type fscrypt-provisioning registered
+[1;36m[1mWelcome to [1;37mDroidspaces v7.6.0[1;36m ![0m
+
+[[1;32m+[0m] Configuration persisted to [1m/container.config[0m
+[[1;32m+[0m] Configuring host-side networking for v2test...
+[[1;32m+[0m] Container started with PID 377 (Monitor: 372)
+[[1;32m+[0m] Hardware access disabled: using isolated tmpfs...
+[[1;32m+[0m] Detected rootfs/ramfs root - automatically falling back to MS_MOVE+chroot
+[[1;32m+[0m] Booting 'v2test' (init: /sbin/init)...
+
+[1;32mHost:[0m Linux aarch64
+
+[1;32mContainer:[0m v2test (RUNNING)
+  PID: 377
+  Hostname: v2test
+
+[1;32mFeatures:[0m
+  Networking: none
+
+[1;32mResources:[0m
+  PIDs   : 192
+
+[[1;32m+[0m] Container 'v2test' is running in background.
+[[1;32m+[0m] Use 'sudo /droidspaces --name='v2test' enter' to connect.
+[   12.233754] audit: type=1326 audit(1798548298.709:2): auid=4294967295 uid=0 gid=0 ses=4294967295 pid=452 comm="check" exe="/check" sig=31 arch=40000028 syscall=1 compat=1 ip=0x10080 code=0x80000000
+ENGINE_READY
+DOCKER cgroup=2 driver=systemd pids=true cfs=false
+1e35400b169159814e30498976ce653a9fd96c627e92c8ee5f23071e67ae4ed2
+INNER id=1e35400b169159814e30498976ce653a9fd96c627e92c8ee5f23071e67ae4ed2 pid=123 pids=8 nano=0
+workers=7 errno=11
+LIMIT_OK
+0696562af49f0565af2b0138bf7d98a5112402c45a1cea7da23ecaac5841a2aa
+BURN id=0696562af49f0565af2b0138bf7d98a5112402c45a1cea7da23ecaac5841a2aa pid=236
+TESTDONE
+AFTER_TEST
+=== HOST LAYOUT
+v2 root ctrls: cpuset io memory hugetlb pids dmem
+v2 root subtree: pids
+v1 pids mounted: 0
+V1PIDS=
+--- v2 dir
+outer pids.max=192
+outer pids.current=34
+outer controllers=pids
+outer subtree=pids
+outer pids.events=max 2
+--- v2 docker scopes
+SCOPE=/sys/fs/cgroup/droidspaces/v2test/system.slice/docker-0696562af49f0565af2b0138bf7d98a5112402c45a1cea7da23ecaac5841a2aa.scope
+  pids.max=8
+  pids.current=1
+  pids.events=max 0
+--- v1 cpu/pids dirs
+[[1;32m+[0m] Stopping container 'v2test' (PID 377)...
+[[1;32m+[0m] Waiting for graceful shutdown (this may take up to 15 seconds)...
+[[1;33m![0m] Graceful stop timed out, sending SIGKILL...
+[[1;32m+[0m] Container 'v2test' stopped.
+V2TEST_END
+VM_END
+[   55.639476] reboot: Power down

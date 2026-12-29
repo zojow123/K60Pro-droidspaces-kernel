@@ -1,0 +1,32 @@
+ACTIVATED b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd
+BINACT_RC=0
+CONFIG_ACTIVATED server c822215944dfd3770bcccadc4a8113cd6b7b1b6e71b3147652c431cc517302a4
+SRVACT_RC=0
+CONFIG_ACTIVATED gpu dbeea579fde102bb384ace9b7dd60b3c489410204dd024aa7be067288a163718
+GPUACT_RC=0
+===verify
+    "sha256": "b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd",
+    "mode": 493,
+    "selinux_b64": "dTpvYmplY3Rfcjpkcm9pZHNwYWNlc2RfZXhlYzpzMAA="
+  "state": "candidate",
+  "configs_unchanged": false
+    "sha256": "c822215944dfd3770bcccadc4a8113cd6b7b1b6e71b3147652c431cc517302a4",
+    "size": 576,
+  "state": "desired",
+  "container": "server"
+    "sha256": "dbeea579fde102bb384ace9b7dd60b3c489410204dd024aa7be067288a163718",
+    "size": 529,
+  "state": "desired",
+  "container": "gpu"
+===stat
+b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd  /proc/1/root/data/local/Droidspaces/bin/droidspaces
+dbeea579fde102bb384ace9b7dd60b3c489410204dd024aa7be067288a163718  /proc/1/root/data/local/Droidspaces/Containers/gpu/container.config
+c822215944dfd3770bcccadc4a8113cd6b7b1b6e71b3147652c431cc517302a4  /proc/1/root/data/local/Droidspaces/Containers/server/container.config
+-rw-r--r--. 1 root root u:object_r:system_data_file:s0     529 Dec 29 20:51 /proc/1/root/data/local/Droidspaces/Containers/gpu/container.config
+-rw-r--r--. 1 root root u:object_r:system_data_file:s0     576 Dec 29 20:51 /proc/1/root/data/local/Droidspaces/Containers/server/container.config
+-rwxr-xr-x. 1 root root u:object_r:droidspacesd_exec:s0 543232 Dec 29 20:51 /proc/1/root/data/local/Droidspaces/bin/droidspaces
+===conf-tail
+/proc/1/root/data/local/Droidspaces/Containers/gpu/container.config:17:force_cgroupv1=0
+/proc/1/root/data/local/Droidspaces/Containers/gpu/container.config:26:pids_limit=1024
+/proc/1/root/data/local/Droidspaces/Containers/server/container.config:18:force_cgroupv1=0
+/proc/1/root/data/local/Droidspaces/Containers/server/container.config:27:pids_limit=4096

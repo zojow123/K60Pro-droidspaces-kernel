@@ -1,0 +1,19 @@
+boot=10f8b0a4-3376-4e4c-add7-2352d657deab
+ 1829     1 /data/local/Droidspaces/bin/droidspaces daemon
+ 3663     1 /data/adb/ksu/bin/busybox sh /data/adb/modules/k60-container-guard/service.sh
+ 7473     1 droidspaces --name=server --conf=/data/local/Droidspaces/Containers/server/container.config start
+ 7507  7473 droidspaces --name=server --conf=/data/local/Droidspaces/Containers/server/container.config start
+11180     1 droidspaces --name=gpu --conf=/data/local/Droidspaces/Containers/gpu/container.config start
+11203 11180 droidspaces --name=gpu --conf=/data/local/Droidspaces/Containers/gpu/container.config start
+===cg
+server pids.max=4096 pids.current=129 pids.events=max 0 
+gpu pids.max=1024 pids.current=31 pids.events=max 0 
+===files
+b95330f6d6ffb223b470df6290c7b1ab31df1f659cc7dd6ffbbe182c8b737ddd  /proc/1/root/data/local/Droidspaces/bin/droidspaces
+dbeea579fde102bb384ace9b7dd60b3c489410204dd024aa7be067288a163718  /proc/1/root/data/local/Droidspaces/Containers/gpu/container.config
+c822215944dfd3770bcccadc4a8113cd6b7b1b6e71b3147652c431cc517302a4  /proc/1/root/data/local/Droidspaces/Containers/server/container.config
+-rwxr-xr-x. 1 root root u:object_r:droidspacesd_exec:s0 543232 Dec 29 20:51 /proc/1/root/data/local/Droidspaces/bin/droidspaces
+===guardlog
+[[1;32m+[0m] Container 'gpu' is running in background.
+[[1;32m+[0m] Use 'su -c "droidspaces --name='gpu' enter"' to connect.
+[12-29 20:58:06] gpu restart finished rc=0
