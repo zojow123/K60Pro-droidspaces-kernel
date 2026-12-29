@@ -81,7 +81,7 @@ jobs:
           retention-days: 7
 
   pids1:
-    name: PIDs-1 full ARM64/KMI gate (evidence only)
+    name: PIDs-1 full ARM64/KMI gate (explicit test candidate opt-in)
     # A branch-only push with an explicit request marker is an alternative to
     # workflow_dispatch; ordinary pushes still skip the costly experiment.
     if: >-
@@ -111,6 +111,15 @@ jobs:
             --name socrates-hyperos-droidspaces-4 --dir "$reference"
           python3 -B scripts/verify_cpu1.py "$reference" --run4
           printf 'PIDS1_RUN4=%s\n' "$reference" >> "$GITHUB_ENV"
+      - name: Confirm exact Run 5 build inputs for requested candidate
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[pids1-image]')
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor 9de2d2d3badc1603a2fb89b1664dea27e93bc01a HEAD
+          git diff --exit-code 9de2d2d3badc1603a2fb89b1664dea27e93bc01a HEAD -- . \
+            ':(exclude).github/workflows/build-kernel.yml' ':(exclude)docs/PIDS-1.md' \
+            ':(exclude)experiments/pids1_candidate/stage.py' \
+            ':(exclude)tests/test_pids1_build.py' ':(exclude)tests/test_pids1_candidate.py'
       - name: Run the offline unit gates
         run: |
           python3 -B -m unittest discover -s tests -v
@@ -137,6 +146,20 @@ jobs:
         env:
           JOBS: '4'
         run: bash experiments/pids1/build.sh --full
+      - name: Stage raw offline-only test Image after full gate success
+        if: success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[pids1-image]')
+        run: |
+          python3 -B experiments/pids1_candidate/stage.py \
+            --candidate dist-pids1 --reference "$PIDS1_RUN4" \
+            --output pids1-offline-candidate --source-commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID"
+      - name: Retain explicit experimental raw Image (not stable, not boot.img)
+        if: success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[pids1-image]')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: PIDS1-EXPERIMENTAL-NOT-STABLE-socrates-OS3.0.304.0.WMKCNXM-${{ github.run_id }}-${{ github.run_attempt }}
+          path: pids1-offline-candidate/
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload only diagnostics and metadata (never a flashable file)
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

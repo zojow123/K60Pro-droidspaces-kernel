@@ -32,6 +32,10 @@ class PidsBuild(unittest.TestCase):
         upload=job.split('          path: |',1)[1]
         self.assertNotIn('dist-pids1/Image',upload);self.assertNotIn('*.zip',upload)
         self.assertNotIn('scripts/package.sh',job);self.assertNotIn('contents: write',job)
+        self.assertEqual(job.count("if: success() && github.event_name == 'push' && contains(github.event.head_commit.message, '[pids1-image]')"),2)
+        self.assertIn('git diff --exit-code 9de2d2d3badc1603a2fb89b1664dea27e93bc01a',job)
+        self.assertIn('path: pids1-offline-candidate/',job)
+        self.assertIn('PIDS1-EXPERIMENTAL-NOT-STABLE-socrates-OS3.0.304.0.WMKCNXM-',job)
 
     def test_pids_explicit_profile(self):
         env = {**os.environ,'GITHUB_REF':'refs/heads/scratch','KERNEL_PROFILE':'pids1'}
